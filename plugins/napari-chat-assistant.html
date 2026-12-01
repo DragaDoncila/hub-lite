@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2.3.3</li>
+                                            <li class="MetadataList_textItem__KKmMN">2.5.0</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-05-28</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-11-30</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -144,7 +144,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Python versions supported<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.9">3.9</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.10">3.10</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
                                     </div>
                                 </div>
                                 <div class="text-sm">
@@ -216,6 +216,35 @@
 <p>Local, Ollama-powered AI and deterministic workbench for napari image-analysis workflows.</p>
 <p><code>napari-chat-assistant</code> adds a dock widget inside napari that understands the active viewer session, runs built-in image-analysis actions, generates executable napari Python code when a request goes beyond the current toolset, and lets users promote repeatable tasks into one-click shortcuts.</p>
 <p>The goal is not to bolt a generic chatbot onto a viewer. The goal is to turn napari into a more practical analysis workspace for people who work with microscopy and other large multidimensional imaging datasets, especially users who want local AI help, reproducible workflows, direct control over their data, and fewer clicks per task.</p>
+<h2>What's New In 2.5.0</h2>
+<p>Version <code>2.5.0</code> adds a shared tool executor and stronger checks on what counts as success.</p>
+<ul>
+<li><strong>Shared execution:</strong> chat, Agent mode, deterministic workflows, Actions and Shortcuts use the same registered-tool lifecycle through compatible adapters.</li>
+<li><strong>Structured outcomes:</strong> operation status, failure phase/code, output-layer references and phase timings are available independently of task verification. Computing an array alone does not establish that it was applied to the viewer.</li>
+<li><strong>Intent guards:</strong> explanation-only, code-only and explicit no-execution requests block automatic tools. Requests such as &quot;apply Gaussian denoising and explain the result&quot; remain executable.</li>
+<li><strong>Honest verification:</strong> completing only the binary-conversion part of a larger task cannot approve the whole task. Missing inputs and failed tools remain failures, including in Agent observations and local tool sequences.</li>
+<li><strong>Execution controls:</strong> the shared executor checks cancellation before compute/apply, validates job/result tool identity, and prevents applying the same in-process invocation twice.</li>
+</ul>
+<p>This adopts a minimal harness design within the existing Python plugin; Pi is not an installed dependency or integrated runtime. Automatic workflow learning is not implemented. The chat interface, independent Fast/Agent toggles, and generated-code review remain in place. See the <a href="#validation-prompts-for-250">2.5.0 validation prompts</a> and <a href="CHANGELOG.md">changelog</a>.</p>
+<h2>What's New In 2.4.0</h2>
+<p>Version <code>2.4.0</code> adds experimental workflow-loop support and clearer evidence about what reviewed Python actually did.</p>
+<ul>
+<li><strong>Agent mode</strong>, off by default and independent of Fast mode: inspect a tool result and take another step, up to three model calls with a configurable 90-second default time budget.</li>
+<li><strong>Run Code outcomes:</strong> distinguish verified binary conversion, already-binary/no-change results, verification failures, and results that remain unverified. Reports include the target and observed layer changes.</li>
+<li><strong>Reliable completion tracking:</strong> background jobs remain pending until their apply callbacks finish. Retries and refinement retain the original bounded input reference.</li>
+<li><strong>Coding reliability:</strong> code-generation/repair requests use a JSON schema, coding-specific sampling, validation, and explicit runtime bindings for separate QtConsole snippets.</li>
+<li><strong>Performance comparison:</strong> telemetry reports separate Agent mode on/off and Fast mode settings, including model calls, tokens, inference time, and tool time.</li>
+</ul>
+<p>Review generated Python before running it. Automatic checks are task-specific and bounded; failed code can leave partial changes. See <a href="CHANGELOG.md">CHANGELOG.md</a> for detailed changes and limits, and the <a href="docs/system-design.md">system-design guide</a> for the updated execution paths.</p>
+<h2>What's New In 2.3.4</h2>
+<p>Version <code>2.3.4</code> adds a saved <code>Fast mode</code> toggle beside the model selector.</p>
+<ul>
+<li>On: disable reasoning where supported, or use the model's lowest reasoning level for quicker routine responses.</li>
+<li>Off: use the model's default reasoning behavior for complex coding and analysis.</li>
+<li>Changes apply to the next request, and the preference is remembered across sessions. Fast mode starts off.</li>
+<li>Models without reasoning controls keep their normal behavior.</li>
+</ul>
+<p>In a small local test of <code>nemotron-cascade-2:30b</code> on NVIDIA GB10, disabling reasoning reduced median response time from 4.73 to 1.90 seconds across four brief-question requests per setting. This does not establish equivalent quality for complex tasks. See the <a href="docs/local_chat_performance_2026-11-09.md">performance validation and reproduction steps</a>.</p>
 <h2>What's New In 2.3.3</h2>
 <p>Version <code>2.3.3</code> reduces prompt overhead for local models.</p>
 <p>Quick feature summary:</p>
@@ -378,7 +407,7 @@ Enter natural language requests or paste Python for <code>Run My Code</code> and
 <h2>Installation</h2>
 <p>Requirements:</p>
 <ul>
-<li>Python 3.9+</li>
+<li>Python 3.11+</li>
 <li>napari</li>
 <li>Ollama running locally</li>
 <li>one local Ollama model, such as <code>nemotron-cascade-2:30b</code></li>
@@ -429,7 +458,53 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <li>Use <code>Load</code> if you want to warm the selected model before the first request.</li>
 <li>Start chatting, or use the Library for repeatable tasks and reusable code.</li>
 </ol>
+<p>Use <code>Fast mode</code> beside the model selector for quicker routine responses. On disables reasoning where supported, or selects the model's lowest reasoning level. Off uses the model's default reasoning behavior and is useful for complex coding and analysis. The preference is saved and applies to the next request; models without reasoning controls keep their normal behavior.</p>
+<h3>Experimental Agent Mode</h3>
+<p><code>Agent mode</code> is a separate, saved toggle beside <code>Fast mode</code>. It starts off. With Agent mode off, chat keeps its existing routing and single model-call behavior. With it on, the model can choose a tool, read a compact observation and refreshed layer context, and choose another action, up to <strong>three model calls per request</strong>. Manual code review and local help/follow-up shortcuts keep their existing behavior; Agent mode bypasses the predefined workflow router when a request reaches that router.</p>
+<p>The loop automatically permits inspection, intensity/mask summaries, viewer controls, Gaussian denoising, threshold preview, and histogram plotting. It checks existing user-intent constraints before execution. Other tools stop the loop with an explanation; generated Python is staged for the existing validation and <code>Run Code</code> review flow and is never automatically executed by the loop.</p>
+<p>The default time budget is <strong>90 seconds</strong>, adjustable from 10 to 600 seconds in <code>Connection</code> → <code>Agent time budget</code>. <code>Stop</code> cancels the loop and prevents further steps or application of late background results. Already applied results remain. In-flight model requests or tools may continue computing until they return or their connection times out; this is not a hard GPU/process kill or a rollback. The loop also stops on repeated consecutive tool actions, invalid/truncated responses, or a model-call limit and displays the available results and stop reason. A final model reply is not independent verification that the task succeeded.</p>
+<p>To compare performance:</p>
+<ol>
+<li>Enable optional telemetry in <code>Session</code> → <code>Telemetry</code>.</li>
+<li>Run the same prompt with Agent mode off, then on. Keep the model, Fast mode setting, starting layers, and model loading/cache conditions comparable. Restore any tool-created outputs or viewer changes before repeating a trial.</li>
+<li>Open the telemetry report and inspect <strong>Agent Mode Comparison</strong>. It separates models and Fast mode settings and reports run counts, median total time, model calls, input/output tokens, inference wall time, and tool time. Agent cancellations and limits remain in the results; local shortcuts and older logs without mode instrumentation are excluded.</li>
+</ol>
+<p>Agent runs show a step indicator and a final timing summary even when telemetry is disabled. Multiple calls usually add latency; use this experimental mode to evaluate whether observing intermediate tool results improves your tasks enough to justify that time.</p>
+<h3>Validation Prompts For 2.5.0</h3>
+<p>The existing examples below and Agent performance-comparison procedure above remain available. These additional checks exercise the shared executor, intent guards, and result verification.</p>
+<p><strong>Setup:</strong> load an image and a Labels layer, such as <code>density</code> and <code>labels</code>. Duplicate the Labels layer and select the duplicate for tests that edit data. Keep an untouched original or reload it before each destructive test. Use ordinary NumPy data with at most 1,000,000 elements for binary verification; larger/lazy/custom arrays remain unverified. Keep Fast mode unchanged across comparisons, and enable optional telemetry under <code>Session</code> → <code>Telemetry</code> if you want to inspect execution metadata. A model timeout or step limit means the trial is incomplete.</p>
+<p><strong>1. Explanation-only guard — Agent mode on or off</strong></p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Only explain how to convert nonzero values in the selected Labels layer to 1. Do not execute anything or change any layer.
+</pre></div>
+</code></pre>
+<p>Expected: an explanation, or a blocked-tool message if the model attempts an action. No tool should execute and no layer should change.</p>
+<p><strong>2. Shared tool execution — Agent mode on, Labels layer selected</strong></p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Use inspect_selected_layer to inspect the selected Labels layer. Report its name, shape, dtype, and available mask statistics. Do not modify any layer.
+</pre></div>
+</code></pre>
+<p>Expected: actual inspection activity and a report for the selected layer, with no edits. The telemetry tool observation should contain a <code>tool_execution</code> outcome with <code>status: succeeded</code>, execution ID and phase timings. <code>task_verified: false</code> is expected for a generic tool outcome; operation completion is separate from scientific verification. A text-only reply without tool activity does not exercise the executor. Agent requests receive compact outcome facts; the full metadata stays in telemetry.</p>
+<p><strong>3. Verified binary conversion — Agent mode off, duplicate Labels layer selected</strong></p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Write Python code to convert all nonzero values in the selected Labels layer to 1. Preserve original dtype.
+</pre></div>
+</code></pre>
+<p>Review the Python, then click <code>Run Code</code>. Expected: <strong>Verified binary conversion</strong> or <strong>No change needed</strong> if the input is already binary. The bounded check verifies foreground 1, background 0, original shape and dtype. Confirm that the original layer stayed untouched; colors alone do not prove array correctness.</p>
+<p><strong>4. Partial-task protection — restore the duplicate before testing</strong></p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Write Python code to convert the selected mask to binary and remove small objects.
+</pre></div>
+</code></pre>
+<p>Review the Python, then click <code>Run Code</code>. Expected: the overall result remains <strong>unverified</strong>, even if both operations appear to work, because the current binary verifier cannot prove the additional cleanup requirement. Code that performs only binary conversion must not approve the entire task or promote it as a verified success.</p>
+<p><strong>5. Missing-input failure — separate empty viewer, Agent mode on or off</strong></p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Use gaussian_denoise to denoise the selected image with sigma 1.
+</pre></div>
+</code></pre>
+<p>Expected: a clarification or a missing-image error, with no output layer. If a tool was attempted, telemetry should record a rejected/failed operation rather than a successful tool run. A clarification alone does not exercise the failure path. Reload your image before continuing with normal examples.</p>
+<p>These are manual acceptance checks, not a guarantee of model accuracy on every request. The executor's cancellation and duplicate-application safeguards also have automated regression coverage. Each newly submitted request is a new invocation; submitting the same prompt twice is not a duplicate-application test.</p>
 <p>The assistant works best when prompts describe a concrete action. If you already have Python code, paste it into the Prompt box and use <code>Run My Code</code>. If pasted code fails or needs adaptation to the current viewer, use <code>Refine My Code</code>.</p>
+<p>For code you plan to paste into napari's separate QtConsole, say <code>napari console</code> or <code>QtConsole</code> in the request. Those snippets bind their own selected layer and import the names they use; plugin-only helper variables are not assumed. Code-generation and repair requests use structured JSON output and coding-specific sampling settings, then pass through local Python validation. Review generated code before running it; structured output does not guarantee that its algorithm is correct.</p>
+<p>Run Code now separates runtime completion from verification of the requested result. For an explicit request such as “Convert nonzero values in the selected Labels layer to 1 and preserve the original dtype,” it checks foreground/background values, shape, and dtype, then reports the target, changed-value count, and label values before/after. An already-binary mask reports <strong>no change needed</strong>; a wrong result reports <strong>verification failed</strong>. Switching away from that request's target requires reviewing the target before execution.</p>
+<p>Retries, <code>Refine My Code</code>, and resubmitting the same failed binary-conversion goal keep the original input reference. A failed attempt that destroys background pixels cannot pass the next check simply because the modified array now contains only ones. Failed code may have left partial changes: restore or reload the source if needed before retrying; this feature does not automatically roll changes back. Composite tasks and additional changes to other layers require review rather than a narrow binary-conversion success claim.</p>
+<p>Other code reports observed layer changes and <strong>finished, unverified</strong> unless a task-specific rule applies. Exact array checks are limited to ordinary NumPy arrays with at most one million elements each and a 16 MiB snapshot budget per before/after capture. Large/lazy/custom data is not loaded just to verify a result. These checks inspect layer data and a small set of layer properties, not every possible file, widget, or scientific output.</p>
+<p>Code that uses <code>run_in_background</code> remains pending until every background computation and apply callback finishes. Failures are reported as failures with potentially partial changes; launching work is not counted as completion. Only a locally verified task result automatically promotes its pending memory items to approved. Telemetry reports separate Python runtime completion from checked task outcomes.</p>
 <h3>Optional Voice Input</h3>
 <p><code>Advanced -&gt; Voice Input</code> opens a small reusable voice window for users who want a local speech-to-text path inside napari.</p>
 <p>The flow is:</p>
@@ -570,33 +645,20 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <p>The assistant is designed to operate within constrained napari workflows rather than as a general-purpose chatbot.</p>
 <p>The current strategy is:</p>
 <ol>
-<li>collect structured napari viewer context</li>
-<li>build deterministic per-layer profile objects from the current viewer state</li>
-<li>add bounded approved session memory when available</li>
-<li>send that context and the user request to a local Ollama model</li>
-<li>the model returns a structured JSON response that specifies either:
-<ul>
-<li>a normal reply</li>
-<li>a built-in tool call</li>
-<li>generated Python code</li>
-</ul>
-</li>
-<li>run the selected registry-backed tool or expose the generated code through the UI</li>
-<li>update session memory from explicit user feedback or successful follow-up behavior</li>
+<li>resolve the request's intent, viewer context, and applicable local shortcuts or predefined workflows</li>
+<li>execute matched local operations without a model call when possible</li>
+<li>otherwise assemble the relevant prompt profile, compact layer context, and bounded session context for Ollama</li>
+<li>in normal mode, handle one model response as a reply, registered-tool action, or pending code proposal</li>
+<li>in Agent mode, execute only allowlisted automatic tools and pass compact observations plus refreshed context into the next bounded model call</li>
+<li>stage generated Python for review, preflight it again on Run Code, and report observed effects separately from task-specific verification</li>
+<li>keep background executions pending until their compute/apply steps settle, and record runtime, checked outcome, and feedback information separately</li>
 </ol>
 <p>This keeps the assistant more grounded than a plain chat interface and makes common operations more reliable.</p>
 <p>Current viewer state and explicit user clarification remain the primary source of truth. Session memory is selective and secondary, not a full transcript memory system.</p>
-<h2>Recommended Models</h2>
+<h2>Local Model Choices</h2>
 <p>For a broader list of models tested during development, see <a href="docs/tested_models.md">docs/tested_models.md</a>.</p>
-<p>Good starting choices:</p>
-<ul>
-<li><code>nemotron-cascade-2:30b</code></li>
-<li><code>gpt-oss:120b</code></li>
-<li><code>qwen3-coder-next:latest</code></li>
-<li><code>qwen3.5</code></li>
-<li><code>gemma4:e4b</code></li>
-</ul>
-<p><code>nemotron-cascade-2:30b</code> is the current default. Larger models may improve reasoning or code generation but require more RAM or VRAM; smaller tags are better for constrained systems.</p>
+<p><code>nemotron-cascade-2:30b</code> remains the plugin's default tag. Other models exercised during development include <code>gpt-oss:120b</code>, <code>qwen3-coder-next:latest</code>, <code>qwen3.5:latest</code>, and <code>qwen2.5:7b</code>. These observations do not establish a current quality or speed ranking.</p>
+<p>The November 2026 coding self-check used the exact locally installed tag <code>qwen3.8:27b-q8_0</code>; that environment-specific tag is not an installation requirement or a guarantee of availability in the public model library. See the <a href="docs/qwen_coding_self_check_2026-11-25.json">raw self-check evidence</a>. Choose a model that fits your hardware, and compare it on your actual prompts with the same reasoning, context, and loading settings.</p>
 <h2>Current Limitations</h2>
 <ul>
 <li>the dataset profiler is still Phase 1 and remains strongest on already-loaded napari layers rather than reader- or file-format-specific workflows</li>
@@ -604,6 +666,10 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <li>ND2 and Zeiss reader-aware adapters are not implemented in this plugin</li>
 <li>the tool registry is in progress; some tools are now registry-backed, but the migration is not complete yet</li>
 <li>session memory is selective and bounded; it is not full conversation memory</li>
+<li>layer identity fields are not yet unified across all compact-context, memory, and telemetry paths; some layer-bound approved memory can be omitted from model requests</li>
+<li>Agent mode is experimental, uses an automatic-tool allowlist, and does not establish general unattended workflow reliability</li>
+<li>Python runs inside napari with normal Python builtins; compatibility validation is not a security sandbox</li>
+<li>task verification is limited to recognized postconditions and bounded data checks; partial data changes are not automatically rolled back</li>
 <li>model output can still be inconsistent, especially when falling back to generated code</li>
 <li>some requests still miss built-in tools and fall through to code generation when a stronger built-in workflow would be preferable</li>
 <li>generated code can still fail if the model invents incorrect napari APIs or unsupported imports</li>
@@ -684,7 +750,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2.3.3</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2.5.0</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -694,7 +760,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-05-28</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-11-30</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -772,7 +838,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">Python versions
                                                     supported<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.9">3.9</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.10">3.10</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
                                             </div>
                                         </div>
                                         <div class="text-sm">
