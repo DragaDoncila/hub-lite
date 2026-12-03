@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2.5.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">3.0.0</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-11-30</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-02</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">markdown-it-py</li><li class="MetadataList_textItem__KKmMN">napari</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">numcodecs</li><li class="MetadataList_textItem__KKmMN">ome-zarr</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">faster-whisper; extra == "voice"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "test"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "test"</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">markdown-it-py</li><li class="MetadataList_textItem__KKmMN">napari</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">numcodecs</li><li class="MetadataList_textItem__KKmMN">pandas</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">faster-whisper; extra == "voice"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "test"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "test"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -209,532 +209,61 @@
                                 <div class="flex items-center justify-between mb-sds-xxl">
                                     <div class="Markdown_markdown__QZ95j">
 
-                                        <p><a href="https://github.com/wulinteousa2-hash/napari-chat-assistant/raw/main/LICENSE"><img src="https://img.shields.io/pypi/l/napari-chat-assistant.svg?color=green" alt="License MIT" /></a>
-<a href="https://pypi.org/project/napari-chat-assistant"><img src="https://img.shields.io/pypi/v/napari-chat-assistant.svg?color=green" alt="PyPI" /></a>
-<a href="https://python.org"><img src="https://img.shields.io/pypi/pyversions/napari-chat-assistant.svg?color=green" alt="Python Version" /></a>
-<a href="https://napari-hub.org/plugins/napari-chat-assistant"><img src="https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/napari-chat-assistant" alt="napari hub" /></a></p>
-<p>Local, Ollama-powered AI and deterministic workbench for napari image-analysis workflows.</p>
-<p><code>napari-chat-assistant</code> adds a dock widget inside napari that understands the active viewer session, runs built-in image-analysis actions, generates executable napari Python code when a request goes beyond the current toolset, and lets users promote repeatable tasks into one-click shortcuts.</p>
-<p>The goal is not to bolt a generic chatbot onto a viewer. The goal is to turn napari into a more practical analysis workspace for people who work with microscopy and other large multidimensional imaging datasets, especially users who want local AI help, reproducible workflows, direct control over their data, and fewer clicks per task.</p>
-<h2>What's New In 2.5.0</h2>
-<p>Version <code>2.5.0</code> adds a shared tool executor and stronger checks on what counts as success.</p>
-<ul>
-<li><strong>Shared execution:</strong> chat, Agent mode, deterministic workflows, Actions and Shortcuts use the same registered-tool lifecycle through compatible adapters.</li>
-<li><strong>Structured outcomes:</strong> operation status, failure phase/code, output-layer references and phase timings are available independently of task verification. Computing an array alone does not establish that it was applied to the viewer.</li>
-<li><strong>Intent guards:</strong> explanation-only, code-only and explicit no-execution requests block automatic tools. Requests such as &quot;apply Gaussian denoising and explain the result&quot; remain executable.</li>
-<li><strong>Honest verification:</strong> completing only the binary-conversion part of a larger task cannot approve the whole task. Missing inputs and failed tools remain failures, including in Agent observations and local tool sequences.</li>
-<li><strong>Execution controls:</strong> the shared executor checks cancellation before compute/apply, validates job/result tool identity, and prevents applying the same in-process invocation twice.</li>
-</ul>
-<p>This adopts a minimal harness design within the existing Python plugin; Pi is not an installed dependency or integrated runtime. Automatic workflow learning is not implemented. The chat interface, independent Fast/Agent toggles, and generated-code review remain in place. See the <a href="#validation-prompts-for-250">2.5.0 validation prompts</a> and <a href="CHANGELOG.md">changelog</a>.</p>
-<h2>What's New In 2.4.0</h2>
-<p>Version <code>2.4.0</code> adds experimental workflow-loop support and clearer evidence about what reviewed Python actually did.</p>
-<ul>
-<li><strong>Agent mode</strong>, off by default and independent of Fast mode: inspect a tool result and take another step, up to three model calls with a configurable 90-second default time budget.</li>
-<li><strong>Run Code outcomes:</strong> distinguish verified binary conversion, already-binary/no-change results, verification failures, and results that remain unverified. Reports include the target and observed layer changes.</li>
-<li><strong>Reliable completion tracking:</strong> background jobs remain pending until their apply callbacks finish. Retries and refinement retain the original bounded input reference.</li>
-<li><strong>Coding reliability:</strong> code-generation/repair requests use a JSON schema, coding-specific sampling, validation, and explicit runtime bindings for separate QtConsole snippets.</li>
-<li><strong>Performance comparison:</strong> telemetry reports separate Agent mode on/off and Fast mode settings, including model calls, tokens, inference time, and tool time.</li>
-</ul>
-<p>Review generated Python before running it. Automatic checks are task-specific and bounded; failed code can leave partial changes. See <a href="CHANGELOG.md">CHANGELOG.md</a> for detailed changes and limits, and the <a href="docs/system-design.md">system-design guide</a> for the updated execution paths.</p>
-<h2>What's New In 2.3.4</h2>
-<p>Version <code>2.3.4</code> adds a saved <code>Fast mode</code> toggle beside the model selector.</p>
-<ul>
-<li>On: disable reasoning where supported, or use the model's lowest reasoning level for quicker routine responses.</li>
-<li>Off: use the model's default reasoning behavior for complex coding and analysis.</li>
-<li>Changes apply to the next request, and the preference is remembered across sessions. Fast mode starts off.</li>
-<li>Models without reasoning controls keep their normal behavior.</li>
-</ul>
-<p>In a small local test of <code>nemotron-cascade-2:30b</code> on NVIDIA GB10, disabling reasoning reduced median response time from 4.73 to 1.90 seconds across four brief-question requests per setting. This does not establish equivalent quality for complex tasks. See the <a href="docs/local_chat_performance_2026-11-09.md">performance validation and reproduction steps</a>.</p>
-<h2>What's New In 2.3.3</h2>
-<p>Version <code>2.3.3</code> reduces prompt overhead for local models.</p>
-<p>Quick feature summary:</p>
-<ul>
-<li>UI-help prompt facts are no longer appended to every model request</li>
-<li>model requests now use smaller prompt profiles for tool routing, code generation, and code repair</li>
-<li>code-heavy turns send much less prompt text to Ollama</li>
-</ul>
-<h2>What's New In 2.3.1</h2>
-<p>Version <code>2.3.1</code> improves local-model performance diagnostics and reduces the live viewer context sent to Ollama.</p>
-<p>Quick feature summary:</p>
-<ul>
-<li>Ollama prompt/generation metadata is now captured in local telemetry</li>
-<li>telemetry summaries now include tokenization and local-model throughput diagnostics</li>
-<li>the model request uses a compact viewer-context payload instead of verbose per-layer profiler evidence</li>
-<li>Telemetry Log views show newest records first</li>
-<li><code>Copy Report</code> copies a shareable Markdown telemetry report to the clipboard</li>
-</ul>
-<h2>What's New In 2.3.0</h2>
-<p>Version <code>2.3.0</code> adds an optional local <code>Voice Input</code> workflow for users who prefer speaking prompts instead of typing them.</p>
-<p>This update was added in response to feedback from Ron DeSpain on <a href="http://image.sc">image.sc</a>:</p>
-<ul>
-<li><a href="https://forum.image.sc/t/napari-chat-assistant-experimenting-with-a-local-chat-assistant-inside-napari-looking-for-feedback/120351/2">https://forum.image.sc/t/napari-chat-assistant-experimenting-with-a-local-chat-assistant-inside-napari-looking-for-feedback/120351/2</a></li>
-</ul>
-<p>Quick feature summary:</p>
-<ul>
-<li>optional <code>Voice Input</code> entry under <code>Advanced</code></li>
-<li>local microphone recording with input-device selection</li>
-<li>live green input-level meter during recording</li>
-<li>local transcription with <a href="https://github.com/SYSTRAN/faster-whisper"><code>faster-whisper</code></a></li>
-<li>editable transcript preview before execution</li>
-<li>direct <code>Run</code> from the voice window without an extra prompt-send step</li>
-<li>reusable non-blocking voice window that stays open while you work in napari</li>
-</ul>
-<p>Important:</p>
-<ul>
-<li>voice input is optional and is not required for the base plugin</li>
-<li>it requires <a href="https://github.com/SYSTRAN/faster-whisper"><code>faster-whisper</code></a> installed in the same Python environment as napari</li>
-<li>microphone support also depends on the Qt multimedia stack available in that same environment</li>
-</ul>
-<p>For complete release history, see <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
-<h2>Who It Is For</h2>
-<p>This plugin is built for:</p>
-<ul>
-<li>imaging core facility users</li>
-<li>researchers, staff scientists, and students working with imaging data</li>
-<li>teachers and educators running imaging demos or training sessions</li>
-<li>It is also designed for users who prefer to describe analysis goals in natural language instead of memorizing commands or writing scripts.</li>
-</ul>
-<p>It is especially useful when you:</p>
-<ul>
-<li>inspect large 2D or 3D image data in napari</li>
-<li>move between interactive viewing, measurement, and Python-based analysis</li>
-<li>want a local open-weight model instead of a cloud service</li>
-<li>need to save, reuse, restore, and teach common imaging workflows</li>
-<li>want fast deterministic actions and one-click shortcuts for repeated tasks</li>
-</ul>
-<h2>Why It Is Different</h2>
-<p>This plugin is built from practical imaging workflow needs, not from the idea of putting a generic chatbot beside a viewer.</p>
-<p>It is designed around how work actually happens in napari:</p>
-<ul>
-<li>start from the data already open in the viewer</li>
-<li>inspect layers, objects, and regions of interest</li>
-<li>run the next analysis step through chat, actions, templates, shortcuts, or code</li>
-<li>review the result directly in the same session</li>
-<li>save useful workflows for later reuse</li>
-</ul>
-<p>The assistant is grounded in the live napari session. It can inspect loaded layers, use ROI context, run built-in analysis actions, generate or refine viewer-bound Python when needed, and support deterministic one-click workflows through <code>Actions</code> and <code>Shortcuts</code>. The result is closer to an imaging workbench than a chat panel.</p>
-<h2>Interaction Model</h2>
-<p>The plugin now supports a deliberate spectrum of interaction styles:</p>
-<ul>
-<li><code>Prompt</code>: AI-first natural language requests</li>
-<li><code>Code</code>: direct viewer-bound Python for users who want exact control</li>
-<li><code>Templates</code>: reusable examples and built-in starting points</li>
-<li><code>Actions</code>: deterministic built-in functions that can be run directly</li>
-<li><code>Shortcuts</code>: user-defined one-click action buttons for repeated daily work</li>
-</ul>
-<p>This is now a core design principle of the plugin: reduce how many clicks and how much time it takes for a user to complete a task.</p>
-<h2>Interface Overview</h2>
-<p><img src="docs/interface-overview.png" alt="Interface overview" /></p>
-<p>The main dock is organized into a small number of practical work areas:</p>
-<ol>
-<li>
-<p><code>Connection and model controls</code>
-Select the local model, monitor status, and manage the backend connection.</p>
-</li>
-<li>
-<p><code>Layer Context</code>
-Review the active workspace layers and insert exact layer names into prompts or code.</p>
-</li>
-<li>
-<p><code>Library</code>
-Browse reusable <code>Prompts</code>, <code>Code</code>, <code>Templates</code>, and deterministic <code>Actions</code>.</p>
-</li>
-<li>
-<p><code>Shortcuts</code>
-Keep your most-used actions as one-click buttons for repeated work.</p>
-</li>
-<li>
-<p><code>Session</code>
-Save or restore workspace state and access activity, telemetry, and diagnostics.</p>
-</li>
-<li>
-<p><code>Chat</code>
-See the assistant transcript, generated code, and direct action feedback in one place.</p>
-</li>
-<li>
-<p><code>Prompt</code>
-Enter natural language requests or paste Python for <code>Run My Code</code> and <code>Refine My Code</code>.</p>
-</li>
-</ol>
-<h2>What You Can Do</h2>
-<p>Current workflows include:</p>
-<ul>
-<li>inspect the selected layer or named layers with structured summaries</li>
-<li>review live layer context and insert exact layer names into prompts or code</li>
-<li>run built-in tools for enhancement, thresholding, binary mask cleanup, measurement, projection, cropping, montage, presentation, and layer visibility control</li>
-<li>add non-destructive annotation overlays, including free text, particle labels, callout labels with leader lines, and boxed titles above the image</li>
-<li>use deterministic <code>Actions</code> for common workflows without depending on prompt phrasing</li>
-<li>build and save your own <code>Shortcuts</code> layouts for repeated one-click work</li>
-<li>inspect ROI context and measure or extract values from <code>Labels</code>, <code>Shapes</code>, and line-based workflows</li>
-<li>use interactive analysis widgets such as <code>ROI Intensity Analysis</code>, <code>Line Profile Analysis</code>, and <code>Group Comparison Statistics</code></li>
-<li>access SAM2 setup, live preview, box prompting, points prompting, and mask refinement from the same workbench</li>
-<li>browse built-in prompt templates, code templates, and learning templates for plugin workflows, teaching, and model testing</li>
-<li>generate napari Python code when no built-in tool is the right fit</li>
-<li>paste and run your own viewer-bound Python from the prompt box with <code>Run My Code</code></li>
-<li>repair or explain broken pasted Python with <code>Refine My Code</code></li>
-<li>save, pin, tag, rename, and reuse prompts and code from the local Library</li>
-<li>use built-in synthetic data generators for repeatable testing, teaching, and workflow development</li>
-<li>learn from built-in content for microscopy, electron microscopy, imaging physics, quantitative imaging, statistics, academic prompting, and language support</li>
-<li>save and restore workspace state with a JSON manifest plus OME-Zarr assets for generated image and labels data</li>
-<li>use optional local <code>Voice Input</code> from <code>Advanced</code> for microphone recording, transcript review, and direct prompt execution</li>
-</ul>
-<p>Example requests:</p>
-<ul>
-<li><code>Inspect the selected layer</code></li>
-<li><code>Preview threshold on the selected image</code></li>
-<li><code>Apply gaussian blur to the selected image with sigma 1.2</code></li>
-<li><code>Remove small objects from the selected mask with min_size 64</code></li>
-<li><code>Run watershed on the selected mask</code></li>
-<li><code>Measure labels table for the selected labels layer</code></li>
-<li><code>Annotate template_blob_labels with particle 1 to 4</code></li>
-<li><code>Annotate template_blob_labels using publication-style callout labels with leader lines.</code></li>
-<li><code>Add title WT Group N=10 above the image on the left</code></li>
-<li><code>Inspect the current ROI</code></li>
-<li><code>Extract ROI values from the selected image using the current ROI</code></li>
-<li><code>Open ROI intensity analysis</code></li>
-<li><code>Initialize a SAM2 points prompt layer for the selected image</code></li>
-<li><code>Write napari code to plot object area by condition</code></li>
-</ul>
-<h2>Local-First By Design</h2>
-<p>The assistant runs on local open-weight models through Ollama:</p>
-<ul>
-<li>no API key required</li>
-<li>no cloud dependency</li>
-<li>no internet requirement during normal use</li>
-<li>no image data leaves your workstation</li>
-</ul>
-<p>This makes it a better fit for research and facility environments where users want privacy, controllability, and local reproducibility.</p>
+                                        <p><a href="https://pypi.org/project/napari-chat-assistant/"><img src="https://img.shields.io/pypi/v/napari-chat-assistant.svg" alt="PyPI" /></a> <a href="https://napari-hub.org/plugins/napari-chat-assistant"><img src="https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/napari-chat-assistant" alt="napari hub" /></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT" /></a></p>
+<p>Run image analysis inside napari with a local Ollama or llama.cpp model. Use chat to inspect layers, run built-in tools, or propose Python you can review. Save repeatable actions as shortcuts and continue a measurement conversation from a saved workspace.</p>
+<p><img src="docs/interface-overview.png" alt="napari with Chat Assistant, myelin ring overlays, Nerve Fiber Review, and morphometry charts" /></p>
+<p><a href="#installation">Install</a> · <a href="#connect-a-local-model">Connect a model</a> · <a href="#nerve-fiber-morphometry">Try nerve fiber morphometry</a> · <a href="docs/user-guide.md">User guide</a> · <a href="CHANGELOG.md">Changelog</a></p>
 <h2>Installation</h2>
-<p>Requirements:</p>
-<ul>
-<li>Python 3.11+</li>
-<li>napari</li>
-<li>Ollama running locally</li>
-<li>one local Ollama model, such as <code>nemotron-cascade-2:30b</code></li>
-</ul>
-<p>Install Ollama and start the server:</p>
-<p>macOS and Linux:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://ollama.com/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
-ollama<span class="w"> </span>serve
+<p>Use Python 3.11 or later and install the plugin in the environment that launches napari. Use pip to install the latest published package.</p>
+<pre><code class="language-bash"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>napari-chat-assistant
 </pre></div>
 </code></pre>
-<p>Windows:</p>
-<ul>
-<li>download and install Ollama from <code>https://ollama.com/download/windows</code></li>
-<li>start the Ollama application or service</li>
-</ul>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>ollama<span class="w"> </span>pull<span class="w"> </span>nemotron-cascade-2:30b
-</pre></div>
-</code></pre>
-<p>Optional model alternatives:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>ollama<span class="w"> </span>pull<span class="w"> </span>gpt-oss:120b
-ollama<span class="w"> </span>pull<span class="w"> </span>qwen3-coder-next:latest
-ollama<span class="w"> </span>pull<span class="w"> </span>qwen3.5
-ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5:7b
-</pre></div>
-</code></pre>
-<p>Install the plugin:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>napari-chat-assistant
-</pre></div>
-</code></pre>
-<p>Optional voice input support:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>faster-whisper
-</pre></div>
-</code></pre>
-<p>Install <code>faster-whisper</code> in the same Python environment that launches napari if you want to use <code>Advanced -&gt; Voice Input</code>.</p>
-<p>Development install:</p>
+<p>To use <strong>3.0.0 from GitHub</strong>, install the checkout in editable mode.</p>
 <pre><code class="language-bash"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/wulinteousa2-hash/napari-chat-assistant.git
 <span class="nb">cd</span><span class="w"> </span>napari-chat-assistant
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </pre></div>
 </code></pre>
-<p>The plugin does not bundle Ollama or model weights. Larger models may require substantial RAM or VRAM.</p>
-<h2>Usage</h2>
-<ol>
-<li>Start napari.</li>
-<li>Open <code>Plugins -&gt; Chat Assistant</code>.</li>
-<li>Leave <code>Base URL</code> as <code>http://127.0.0.1:11434</code> unless your Ollama server is elsewhere.</li>
-<li>Choose a model from the <code>Model</code> dropdown or type a model tag manually.</li>
-<li>Use <code>Load</code> if you want to warm the selected model before the first request.</li>
-<li>Start chatting, or use the Library for repeatable tasks and reusable code.</li>
-</ol>
-<p>Use <code>Fast mode</code> beside the model selector for quicker routine responses. On disables reasoning where supported, or selects the model's lowest reasoning level. Off uses the model's default reasoning behavior and is useful for complex coding and analysis. The preference is saved and applies to the next request; models without reasoning controls keep their normal behavior.</p>
-<h3>Experimental Agent Mode</h3>
-<p><code>Agent mode</code> is a separate, saved toggle beside <code>Fast mode</code>. It starts off. With Agent mode off, chat keeps its existing routing and single model-call behavior. With it on, the model can choose a tool, read a compact observation and refreshed layer context, and choose another action, up to <strong>three model calls per request</strong>. Manual code review and local help/follow-up shortcuts keep their existing behavior; Agent mode bypasses the predefined workflow router when a request reaches that router.</p>
-<p>The loop automatically permits inspection, intensity/mask summaries, viewer controls, Gaussian denoising, threshold preview, and histogram plotting. It checks existing user-intent constraints before execution. Other tools stop the loop with an explanation; generated Python is staged for the existing validation and <code>Run Code</code> review flow and is never automatically executed by the loop.</p>
-<p>The default time budget is <strong>90 seconds</strong>, adjustable from 10 to 600 seconds in <code>Connection</code> → <code>Agent time budget</code>. <code>Stop</code> cancels the loop and prevents further steps or application of late background results. Already applied results remain. In-flight model requests or tools may continue computing until they return or their connection times out; this is not a hard GPU/process kill or a rollback. The loop also stops on repeated consecutive tool actions, invalid/truncated responses, or a model-call limit and displays the available results and stop reason. A final model reply is not independent verification that the task succeeded.</p>
-<p>To compare performance:</p>
-<ol>
-<li>Enable optional telemetry in <code>Session</code> → <code>Telemetry</code>.</li>
-<li>Run the same prompt with Agent mode off, then on. Keep the model, Fast mode setting, starting layers, and model loading/cache conditions comparable. Restore any tool-created outputs or viewer changes before repeating a trial.</li>
-<li>Open the telemetry report and inspect <strong>Agent Mode Comparison</strong>. It separates models and Fast mode settings and reports run counts, median total time, model calls, input/output tokens, inference wall time, and tool time. Agent cancellations and limits remain in the results; local shortcuts and older logs without mode instrumentation are excluded.</li>
-</ol>
-<p>Agent runs show a step indicator and a final timing summary even when telemetry is disabled. Multiple calls usually add latency; use this experimental mode to evaluate whether observing intermediate tool results improves your tasks enough to justify that time.</p>
-<h3>Validation Prompts For 2.5.0</h3>
-<p>The existing examples below and Agent performance-comparison procedure above remain available. These additional checks exercise the shared executor, intent guards, and result verification.</p>
-<p><strong>Setup:</strong> load an image and a Labels layer, such as <code>density</code> and <code>labels</code>. Duplicate the Labels layer and select the duplicate for tests that edit data. Keep an untouched original or reload it before each destructive test. Use ordinary NumPy data with at most 1,000,000 elements for binary verification; larger/lazy/custom arrays remain unverified. Keep Fast mode unchanged across comparisons, and enable optional telemetry under <code>Session</code> → <code>Telemetry</code> if you want to inspect execution metadata. A model timeout or step limit means the trial is incomplete.</p>
-<p><strong>1. Explanation-only guard — Agent mode on or off</strong></p>
-<pre><code class="language-text"><div class="highlight"><pre><span></span>Only explain how to convert nonzero values in the selected Labels layer to 1. Do not execute anything or change any layer.
-</pre></div>
-</code></pre>
-<p>Expected: an explanation, or a blocked-tool message if the model attempts an action. No tool should execute and no layer should change.</p>
-<p><strong>2. Shared tool execution — Agent mode on, Labels layer selected</strong></p>
-<pre><code class="language-text"><div class="highlight"><pre><span></span>Use inspect_selected_layer to inspect the selected Labels layer. Report its name, shape, dtype, and available mask statistics. Do not modify any layer.
-</pre></div>
-</code></pre>
-<p>Expected: actual inspection activity and a report for the selected layer, with no edits. The telemetry tool observation should contain a <code>tool_execution</code> outcome with <code>status: succeeded</code>, execution ID and phase timings. <code>task_verified: false</code> is expected for a generic tool outcome; operation completion is separate from scientific verification. A text-only reply without tool activity does not exercise the executor. Agent requests receive compact outcome facts; the full metadata stays in telemetry.</p>
-<p><strong>3. Verified binary conversion — Agent mode off, duplicate Labels layer selected</strong></p>
-<pre><code class="language-text"><div class="highlight"><pre><span></span>Write Python code to convert all nonzero values in the selected Labels layer to 1. Preserve original dtype.
-</pre></div>
-</code></pre>
-<p>Review the Python, then click <code>Run Code</code>. Expected: <strong>Verified binary conversion</strong> or <strong>No change needed</strong> if the input is already binary. The bounded check verifies foreground 1, background 0, original shape and dtype. Confirm that the original layer stayed untouched; colors alone do not prove array correctness.</p>
-<p><strong>4. Partial-task protection — restore the duplicate before testing</strong></p>
-<pre><code class="language-text"><div class="highlight"><pre><span></span>Write Python code to convert the selected mask to binary and remove small objects.
-</pre></div>
-</code></pre>
-<p>Review the Python, then click <code>Run Code</code>. Expected: the overall result remains <strong>unverified</strong>, even if both operations appear to work, because the current binary verifier cannot prove the additional cleanup requirement. Code that performs only binary conversion must not approve the entire task or promote it as a verified success.</p>
-<p><strong>5. Missing-input failure — separate empty viewer, Agent mode on or off</strong></p>
-<pre><code class="language-text"><div class="highlight"><pre><span></span>Use gaussian_denoise to denoise the selected image with sigma 1.
-</pre></div>
-</code></pre>
-<p>Expected: a clarification or a missing-image error, with no output layer. If a tool was attempted, telemetry should record a rejected/failed operation rather than a successful tool run. A clarification alone does not exercise the failure path. Reload your image before continuing with normal examples.</p>
-<p>These are manual acceptance checks, not a guarantee of model accuracy on every request. The executor's cancellation and duplicate-application safeguards also have automated regression coverage. Each newly submitted request is a new invocation; submitting the same prompt twice is not a duplicate-application test.</p>
-<p>The assistant works best when prompts describe a concrete action. If you already have Python code, paste it into the Prompt box and use <code>Run My Code</code>. If pasted code fails or needs adaptation to the current viewer, use <code>Refine My Code</code>.</p>
-<p>For code you plan to paste into napari's separate QtConsole, say <code>napari console</code> or <code>QtConsole</code> in the request. Those snippets bind their own selected layer and import the names they use; plugin-only helper variables are not assumed. Code-generation and repair requests use structured JSON output and coding-specific sampling settings, then pass through local Python validation. Review generated code before running it; structured output does not guarantee that its algorithm is correct.</p>
-<p>Run Code now separates runtime completion from verification of the requested result. For an explicit request such as “Convert nonzero values in the selected Labels layer to 1 and preserve the original dtype,” it checks foreground/background values, shape, and dtype, then reports the target, changed-value count, and label values before/after. An already-binary mask reports <strong>no change needed</strong>; a wrong result reports <strong>verification failed</strong>. Switching away from that request's target requires reviewing the target before execution.</p>
-<p>Retries, <code>Refine My Code</code>, and resubmitting the same failed binary-conversion goal keep the original input reference. A failed attempt that destroys background pixels cannot pass the next check simply because the modified array now contains only ones. Failed code may have left partial changes: restore or reload the source if needed before retrying; this feature does not automatically roll changes back. Composite tasks and additional changes to other layers require review rather than a narrow binary-conversion success claim.</p>
-<p>Other code reports observed layer changes and <strong>finished, unverified</strong> unless a task-specific rule applies. Exact array checks are limited to ordinary NumPy arrays with at most one million elements each and a 16 MiB snapshot budget per before/after capture. Large/lazy/custom data is not loaded just to verify a result. These checks inspect layer data and a small set of layer properties, not every possible file, widget, or scientific output.</p>
-<p>Code that uses <code>run_in_background</code> remains pending until every background computation and apply callback finishes. Failures are reported as failures with potentially partial changes; launching work is not counted as completion. Only a locally verified task result automatically promotes its pending memory items to approved. Telemetry reports separate Python runtime completion from checked task outcomes.</p>
-<h3>Optional Voice Input</h3>
-<p><code>Advanced -&gt; Voice Input</code> opens a small reusable voice window for users who want a local speech-to-text path inside napari.</p>
-<p>The flow is:</p>
-<ul>
-<li>choose the microphone input device</li>
-<li>start and stop recording</li>
-<li>watch the live input-level meter to confirm the mic is active</li>
-<li>review and edit the transcript</li>
-<li>press <code>Run</code> or hit <code>Enter</code> to execute it directly</li>
-</ul>
-<p>This feature is intentionally optional and advanced. It depends on <a href="https://github.com/SYSTRAN/faster-whisper"><code>faster-whisper</code></a> being installed in the same Python environment as napari.</p>
-<p>Examples:</p>
-<ul>
-<li><code>Inspect the selected layer</code></li>
-<li><code>Preview threshold on em_2d_snr_mid</code></li>
-<li><code>Apply gaussian denoise to em_2d_snr_low with sigma 1.2</code></li>
-<li><code>Fill holes in mask_messy_2d</code></li>
-<li><code>Remove small objects from mask_messy_2d with min_size 64</code></li>
-<li><code>Measure labels table for rgb_cells_2d_labels</code></li>
-<li><code>Annotate template_blob_labels with publication-style callout labels</code></li>
-<li><code>Create a max intensity projection from em_3d_snr_mid along axis 0</code></li>
-<li><code>Crop em_2d_snr_high to the bounding box of em_2d_mask with padding 8</code></li>
-<li><code>Extract ROI values from em_2d_snr_mid using em_2d_mask</code></li>
-<li><code>Prepare this viewer for image review</code></li>
-<li><code>Undo last workflow</code></li>
-</ul>
-<h2>Core Workflow</h2>
-<ol>
-<li>Open your image or volume in napari.</li>
-<li>Use <code>Layer Context</code> to inspect loaded layers or insert exact layer names into the Prompt box.</li>
-<li>Ask for a concrete action, or browse <code>Actions</code> when you want deterministic execution.</li>
-<li>Use <code>Templates</code> for reusable prompt/code examples and <code>Shortcuts</code> for repeated one-click workflows.</li>
-<li>Use generated code, <code>Run My Code</code>, or <code>Refine My Code</code> when a task needs custom Python.</li>
-<li>Save useful prompts, code snippets, workspace state, and shortcut layouts for later reuse.</li>
-</ol>
-<p>This keeps inspection, analysis, code review, and workflow reuse close to the current napari session.</p>
-<h2>Synthetic Data Templates</h2>
-<p>Use the Library <code>Templates &gt; Code Templates &gt; Data Setup</code> area or built-in code snippets to load repeatable synthetic datasets.</p>
-<p>Current built-in synthetic generators include:</p>
-<ul>
-<li>Synthetic 2D SNR Sweep Gray</li>
-<li>Synthetic 3D SNR Sweep Gray</li>
-<li>Synthetic 2D SNR Sweep RGB</li>
-<li>Synthetic 3D SNR Sweep RGB</li>
-<li>messy masks 2D/3D</li>
-</ul>
-<p>These create named layers so you can test built-in tools quickly without hunting for sample data. Labels layers from these synthetic datasets can also be used as ROIs for ROI inspection and value extraction.</p>
-<h2>Feature Summary</h2>
-<p>Built-in workflows include:</p>
-<ul>
-<li>layer inspection and live layer-context insertion</li>
-<li>Quick Controls for fit view, zoom, 2D/3D mode, axes, scale bar, tooltips, overlays, grid view, and layer visibility</li>
-<li>enhancement, thresholding, mask cleanup, connected components, labels measurement, projection, cropping, montage, and presentation helpers</li>
-<li>ROI inspection and value extraction from <code>Labels</code>, <code>Shapes</code>, and line-based workflows</li>
-<li>annotation overlays, including free text, particle labels, callouts, and boxed titles</li>
-<li>workspace save/restore with a JSON manifest plus OME-Zarr assets for generated image and labels data</li>
-<li>deterministic <code>Actions</code>, reusable <code>Templates</code>, and user-defined <code>Shortcuts</code></li>
-<li>optional advanced workflows such as Voice Input and SAM2</li>
-</ul>
-<h3>Code generation workflows</h3>
-<p>When a request is not covered by a built-in tool, the assistant can return napari Python code instead of forcing the wrong tool.</p>
-<p>Generated code can be:</p>
-<ul>
-<li>copied to the clipboard</li>
-<li>reviewed in chat</li>
-<li>executed from the plugin</li>
-<li>repaired or explained in place when you use <code>Refine My Code</code> on pasted or failed user code</li>
-</ul>
-<p>You can also paste your own Python directly into the Prompt box and run it from the plugin with <code>Run My Code</code>, without switching to QtConsole.</p>
-<p>Use assistant-generated code when you want a reusable script or need custom logic beyond the current built-in tools.</p>
-<p>Use <code>Run My Code</code> when you already have Python you want to test quickly inside the current napari session.</p>
-<p>Use <code>Refine My Code</code> when your own code fails validation, errors at runtime, or needs adjustment to the current napari viewer state.</p>
-<h2>Library, Actions, And Shortcuts</h2>
-<p>The Library stores repeatable prompts, code snippets, templates, and deterministic actions.</p>
-<p>Useful behavior:</p>
-<ul>
-<li>single click loads a prompt or code snippet into the editor</li>
-<li>double click sends a prompt or runs a code snippet</li>
-<li>templates can be previewed, loaded, or run</li>
-<li>actions can be previewed, run, or added to <code>Shortcuts</code></li>
-<li>saved and recent prompts/code can be renamed, tagged, pinned, or cleared</li>
-<li>shortcuts can be arranged, saved, loaded, and reused across sessions</li>
-</ul>
-<p>This is now part of the core product direction: keep AI available, but let mature workflows become fast, button-driven, and reusable.</p>
-<h2>Optional Integrations</h2>
-<p>If <code>napari-nd2-spectral-ome-zarr</code> is installed, the assistant can open:</p>
-<ul>
-<li>the ND2-to-OME-Zarr export widget</li>
-<li>the Spectral Viewer widget</li>
-<li>the Spectral Analysis widget</li>
-</ul>
-<p>This lets chat act as an entry point for Nikon ND2 conversion and spectral workflows without rebuilding those UIs inside this plugin.</p>
-<p>Install links:</p>
-<ul>
-<li>GitHub: <code>https://github.com/wulinteousa2-hash/napari-nd2-spectral-ome-zarr</code></li>
-<li>napari Hub: <code>https://napari-hub.org/plugins/napari-nd2-spectral-ome-zarr.html</code></li>
-</ul>
-<h3>Experimental SAM2</h3>
-<p>Behavior:</p>
-<ul>
-<li>SAM2 is accessed from <code>Advanced</code>, not from the main toolbar</li>
-<li><code>SAM2 Setup</code> is always available from <code>Advanced</code></li>
-<li><code>SAM2 Live</code> stays disabled until the backend is configured and passes readiness checks</li>
-<li>the rest of the assistant remains usable even if SAM2 is not configured</li>
-</ul>
-<p>Current setup expects:</p>
-<ul>
-<li>a working Python environment that already includes the dependencies required by SAM2</li>
-<li>an external SAM2 project path</li>
-<li>a valid checkpoint path</li>
-<li>a valid config path</li>
-</ul>
-<p><code>napari-chat-assistant</code> now ships its own bundled SAM2 adapter in
-<code>napari_chat_assistant.integrations.sam2_adapter</code>, so users only need the SAM2 repo,
-checkpoint, and config files in the normal places.</p>
-<p>The <code>SAM2 Setup</code> dialog now includes:</p>
-<ul>
-<li><code>Auto Detect</code> to scan common local clone locations and fill likely project, checkpoint, and config paths</li>
-<li><code>Setup Help</code> for short setup commands and field tips</li>
-</ul>
-<p>Minimal install:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/facebookresearch/sam2.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sam2
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</code></pre>
-<p>Typical setup flow:</p>
-<ol>
-<li>Start napari from the environment that contains your SAM2 dependencies.</li>
-<li>Open <code>Plugins -&gt; Chat Assistant</code>.</li>
-<li>Open <code>Advanced -&gt; SAM2 Setup</code>.</li>
-<li>Click <code>Auto Detect</code> first.</li>
-<li>Confirm or edit the SAM2 project path, checkpoint path, config path, and device.</li>
-<li>Click <code>Test</code>.</li>
-<li>Save the settings.</li>
-<li>Open <code>Advanced -&gt; SAM2 Live</code> when the backend reports ready.</li>
-</ol>
-<h2>How It Works</h2>
-<p>The assistant is designed to operate within constrained napari workflows rather than as a general-purpose chatbot.</p>
-<p>The current strategy is:</p>
-<ol>
-<li>resolve the request's intent, viewer context, and applicable local shortcuts or predefined workflows</li>
-<li>execute matched local operations without a model call when possible</li>
-<li>otherwise assemble the relevant prompt profile, compact layer context, and bounded session context for Ollama</li>
-<li>in normal mode, handle one model response as a reply, registered-tool action, or pending code proposal</li>
-<li>in Agent mode, execute only allowlisted automatic tools and pass compact observations plus refreshed context into the next bounded model call</li>
-<li>stage generated Python for review, preflight it again on Run Code, and report observed effects separately from task-specific verification</li>
-<li>keep background executions pending until their compute/apply steps settle, and record runtime, checked outcome, and feedback information separately</li>
-</ol>
-<p>This keeps the assistant more grounded than a plain chat interface and makes common operations more reliable.</p>
-<p>Current viewer state and explicit user clarification remain the primary source of truth. Session memory is selective and secondary, not a full transcript memory system.</p>
-<h2>Local Model Choices</h2>
-<p>For a broader list of models tested during development, see <a href="docs/tested_models.md">docs/tested_models.md</a>.</p>
-<p><code>nemotron-cascade-2:30b</code> remains the plugin's default tag. Other models exercised during development include <code>gpt-oss:120b</code>, <code>qwen3-coder-next:latest</code>, <code>qwen3.5:latest</code>, and <code>qwen2.5:7b</code>. These observations do not establish a current quality or speed ranking.</p>
-<p>The November 2026 coding self-check used the exact locally installed tag <code>qwen3.8:27b-q8_0</code>; that environment-specific tag is not an installation requirement or a guarantee of availability in the public model library. See the <a href="docs/qwen_coding_self_check_2026-11-25.json">raw self-check evidence</a>. Choose a model that fits your hardware, and compare it on your actual prompts with the same reasoning, context, and loading settings.</p>
-<h2>Current Limitations</h2>
-<ul>
-<li>the dataset profiler is still Phase 1 and remains strongest on already-loaded napari layers rather than reader- or file-format-specific workflows</li>
-<li>TIFF vs OME-Zarr adapter behavior is not implemented yet</li>
-<li>ND2 and Zeiss reader-aware adapters are not implemented in this plugin</li>
-<li>the tool registry is in progress; some tools are now registry-backed, but the migration is not complete yet</li>
-<li>session memory is selective and bounded; it is not full conversation memory</li>
-<li>layer identity fields are not yet unified across all compact-context, memory, and telemetry paths; some layer-bound approved memory can be omitted from model requests</li>
-<li>Agent mode is experimental, uses an automatic-tool allowlist, and does not establish general unattended workflow reliability</li>
-<li>Python runs inside napari with normal Python builtins; compatibility validation is not a security sandbox</li>
-<li>task verification is limited to recognized postconditions and bounded data checks; partial data changes are not automatically rolled back</li>
-<li>model output can still be inconsistent, especially when falling back to generated code</li>
-<li>some requests still miss built-in tools and fall through to code generation when a stronger built-in workflow would be preferable</li>
-<li>generated code can still fail if the model invents incorrect napari APIs or unsupported imports</li>
-<li>no image attachment or multimodal input pipeline yet</li>
-<li>performance optimization for very large 2D/3D datasets is still in progress</li>
-<li>hard native crashes in Qt/C-extension code may not be captured cleanly by the plugin crash log even when normal plugin errors are logged</li>
-</ul>
-<p>Most reliable current workflow:</p>
-<ul>
-<li>use built-in tools for common layer inspection and mask/image actions</li>
-<li>trust current viewer context and current layer profiles over any remembered prior turn</li>
-<li>use the Library for repeated prompts, demo packs, and reusable code</li>
-<li>use generated code when you want explicit review and control</li>
-<li>use <code>Run My Code</code> when you already have working Python and want to test it directly inside napari</li>
-</ul>
-<p>For demo and education workflows:</p>
-<ul>
-<li>ask for code that uses the current napari <code>viewer</code></li>
-<li>avoid prompts that create a second <code>napari.Viewer()</code> or call <code>napari.run()</code></li>
-<li>prefer docked widgets over unmanaged popup windows for histogram or SNR teaching tools</li>
-</ul>
-<h2>Troubleshooting</h2>
-<h3>Ollama not running</h3>
-<p>If <code>Test</code> fails after restarting your computer, Ollama is usually not running yet.</p>
-<p>Start it in a terminal:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>ollama<span class="w"> </span>serve
-</pre></div>
-</code></pre>
-<p>Then return to the plugin and click <code>Test</code> again.</p>
-<h3>Pulling a model</h3>
-<p>Model downloads are intentionally handled outside the plugin.</p>
-<p>To try a different model:</p>
-<ul>
-<li>browse tags at <code>https://ollama.com/search</code></li>
-<li>type the tag into the plugin <code>Model</code> field if needed</li>
-<li>pull it in a terminal, for example:</li>
-</ul>
+<p>Start napari and open <strong>Plugins → Chat Assistant → Local Chat Assistant</strong>. Install and start one of the model servers below for model-assisted chat.</p>
+<h2>Connect a local model</h2>
+<h3>Ollama</h3>
+<p>Install <a href="https://ollama.com/download">Ollama</a>, start the app or run <code>ollama serve</code>, and pull a chat model that fits your machine.</p>
 <pre><code class="language-bash"><div class="highlight"><pre><span></span>ollama<span class="w"> </span>pull<span class="w"> </span>nemotron-cascade-2:30b
 </pre></div>
 </code></pre>
-<p>Then use <code>Test</code> to refresh the plugin state.</p>
-<h3>Logs and crash logs</h3>
-<p>The plugin writes two local log files:</p>
-<ul>
-<li><code>~/.napari-chat-assistant/assistant.log</code></li>
-<li><code>~/.napari-chat-assistant/crash.log</code></li>
-</ul>
-<p>Use these together with the terminal traceback when diagnosing crashes or unclear UI failures.</p>
-<h3>Local model telemetry</h3>
-<p>If telemetry is enabled, the plugin writes lightweight local model events to:</p>
-<ul>
-<li><code>~/.napari-chat-assistant/model_telemetry.jsonl</code></li>
-</ul>
-<p>Telemetry is opt-in from <code>Session -&gt; Telemetry</code> and includes summary, log, and reset controls for advanced users.</p>
-<p>Generated code is also preflight-validated before execution for common dtype mistakes, unsupported napari imports, and unavailable <code>viewer.*</code> APIs. When validation blocks execution, the code remains visible and copyable for review or regeneration.</p>
-<h2>Release</h2>
-<p>This package is published to PyPI so napari Hub can discover it.</p>
-<p>For maintainer release instructions and PyPI publishing setup, see <a href="RELEASING.md">RELEASING.md</a>.</p>
-<h2>Development</h2>
-<p>Build a release artifact:</p>
-<pre><code class="language-bash"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>build
+<p>In <strong>Connection</strong>, select <strong>Ollama</strong>, use <code>http://127.0.0.1:11434</code>, click <strong>Test</strong>, and select the model.</p>
+<h3>llama.cpp</h3>
+<p>Install <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md">llama.cpp</a>, obtain a chat-model GGUF, and start <code>llama-server</code> in a terminal.</p>
+<pre><code class="language-bash"><div class="highlight"><pre><span></span>llama-server<span class="w"> </span>-m<span class="w"> </span><span class="s2">"/path/to/model.gguf"</span><span class="w"> </span>--alias<span class="w"> </span>local-chat<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span>-c<span class="w"> </span><span class="m">16384</span><span class="w"> </span>-np<span class="w"> </span><span class="m">1</span>
 </pre></div>
 </code></pre>
-<h2>License</h2>
-<p>MIT.</p>
+<p>Open <strong>Connection</strong>, select <strong>llama.cpp</strong>, set the Base URL to <code>http://127.0.0.1:8080/v1</code>, click <strong>Test</strong>, and choose <code>local-chat</code>. The <strong>Setup</strong> button shows these steps inside napari. Fast mode is available when the server advertises reasoning control. <a href="docs/llamacpp.md">Full setup and troubleshooting</a></p>
+<h3>First prompt</h3>
+<p>Select a layer, then enter <code>Inspect the selected layer.</code> in the <strong>Prompt</strong> box. <strong>Enter</strong> sends the message and <strong>Shift+Enter</strong> adds a line. Built-in actions can run directly. Review generated Python before clicking <strong>Run Code</strong>.</p>
+<h2>Nerve fiber morphometry</h2>
+<p>Install <a href="https://github.com/wulinteousa2-hash/napari-myelin-quantifier">Myelin Quantifier</a> in the same napari environment.</p>
+<pre><code class="language-bash"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>napari-myelin-quantifier
+</pre></div>
+</code></pre>
+<p>Use a registered 2D grayscale image and a binary myelin-ring mask. For a pair named <code>480_Image.tiff</code> and <code>480_Image_m.tiff</code> in the same folder, send each prompt separately with <strong>Agent mode off</strong>.</p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>open image and mask in /path/to/480_Image.tiff
+</pre></div>
+</code></pre>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Draw a proposed whole-nerve boundary on 480_Image using 480_Image_m.
+</pre></div>
+</code></pre>
+<p>Review and edit the Shapes polygon against the grayscale image before using it. You can also use a hand-drawn polygon or a registered filled binary ROI. Substitute your confirmed pixel size and exact layer names in the measurement prompt.</p>
+<pre><code class="language-text"><div class="highlight"><pre><span></span>Quantify nerve fibers in 480_Image_m using 480_Image at 0.110 µm per pixel with nerve ROI 480_Image_proposed_nerve_boundary. Show charts.
+</pre></div>
+</code></pre>
+<p>The report lists fiber counts by caliber, mean g-ratio, and density in the approved ROI. In <strong>Nerve Fiber Review</strong>, click a row to locate the ring, filter flagged rings, open charts, or export measurements and settings to CSV. Density uses measurable fibers whose sheaths lie entirely inside the ROI. The default myelin-component and lumen minima are 80 and 50 pixels, with gap closing off. Review the boundary and flagged profiles before relying on the measurements.</p>
+<p>Try a follow-up such as <code>g ration mean again</code> or <code>make the result in point form</code>. napari reads the measured values and formats the report. For a longer analysis, <strong>Save Workspace</strong> keeps completed chat exchanges, run IDs, settings, and per-fiber features. <strong>Restore Last</strong> brings them back.</p>
+<h2>More help</h2>
+<ul>
+<li><a href="docs/user-guide.md">User guide</a> for a worked image-and-mask example, reviewed Python, Actions, Shortcuts, SAM2, voice input, and troubleshooting.</li>
+<li><a href="docs/system-map.md">System map</a> and <a href="docs/system-design.md">architecture notes</a> for implementation details.</li>
+<li><a href="CHANGELOG.md">Changelog</a> for release history, <a href="CITATION.cff">citation information</a> for research use, and <a href="LICENSE">MIT license</a>.</li>
+</ul>
 
 
                                     </div>
@@ -750,7 +279,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2.5.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">3.0.0</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -760,7 +289,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-11-30</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-02</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -857,7 +386,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">markdown-it-py</li><li class="MetadataList_textItem__KKmMN">napari</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">numcodecs</li><li class="MetadataList_textItem__KKmMN">ome-zarr</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">faster-whisper; extra == "voice"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "test"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "test"</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">markdown-it-py</li><li class="MetadataList_textItem__KKmMN">napari</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">numcodecs</li><li class="MetadataList_textItem__KKmMN">pandas</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">faster-whisper; extra == "voice"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "test"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "test"</li></ul>
                                             </div>
                                         </div>
                                     </div>

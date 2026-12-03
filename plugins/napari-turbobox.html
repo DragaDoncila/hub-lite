@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.1.1</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.1.2</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-11-26</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-02</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -210,7 +210,7 @@
                                     <div class="Markdown_markdown__QZ95j">
 
                                         <p align="center">
-  <img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.1/docs/logo-256.png" width="128" alt="napari-TurboBox logo: a see-through 3D box with three speed lines">
+  <img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.2/docs/logo-256.png" width="128" alt="napari-TurboBox logo: a see-through 3D box with three speed lines">
 </p>
 <h1>napari-TurboBox</h1>
 <p><a href="https://github.com/N-Friederich/napari-turbobox/actions/workflows/test.yml"><img src="https://github.com/N-Friederich/napari-turbobox/actions/workflows/test.yml/badge.svg" alt="tests" /></a>
@@ -231,8 +231,8 @@ box axis-aligned and, when the image shape is known, inside the image. The
 boxes can be exported as per-slice COCO or YOLO annotations, for example to
 train 2D detectors or to use as per-slice box prompts, or in a native
 NumPy/JSON format.</p>
-<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.1/docs/demo.gif" alt="Four napari viewers of one C. elegans volume share one box store: XY is editable, XZ, YZ and 3D are read-only. A box that has slipped off its nucleus is dragged back onto it in XY; XZ follows every move, YZ shows the box when it arrives, and the 3D view follows at the release. Its corner is pulled out until the box fits the nucleus. The XY view steps through z and draws only the boxes on each slice. Cmd+Z undoes the fit in every view and Cmd+Shift+Z redoes it. The 3D view is turned." /></p>
-<p>A real napari session, recorded by <a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/docs/make_demo.py"><code>docs/make_demo.py</code></a>:
+<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.2/docs/demo.gif" alt="Four napari viewers of one C. elegans volume share one box store: XY is editable, XZ, YZ and 3D are read-only. A box that has slipped off its nucleus is dragged back onto it in XY; XZ follows every move, YZ shows the box when it arrives, and the 3D view follows at the release. Its corner is pulled out until the box fits the nucleus. The XY view steps through z and draws only the boxes on each slice. Cmd+Z undoes the fit in every view and Cmd+Shift+Z redoes it. The 3D view is turned." /></p>
+<p>A real napari session, recorded by <a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/docs/make_demo.py"><code>docs/make_demo.py</code></a>:
 every edit is a Qt mouse or key event on the XY canvas, and the 3D view is
 turned by a mouse drag on its canvas. Before it starts, the script sets the
 cameras and slices and moves one box off its nucleus and shrinks it. The
@@ -241,7 +241,7 @@ outline of the edited box are drawn on top. Data: <em>C. elegans</em> nuclei, Lo
 al. (2022), doi:<a href="https://doi.org/10.5281/zenodo.5942575">10.5281/zenodo.5942575</a>,
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (see <a href="#application-example-c-elegans-nuclei">Application example</a>).</p>
 <p>Distribution name <code>napari-turbobox</code>, import name <code>napari_turbobox</code>, licence Apache 2.0.
-Architecture and API documentation: <a href="https://github.com/N-Friederich/napari-turbobox/tree/v0.1.1/docs"><code>docs/</code></a> (Sphinx sources).</p>
+Architecture and API documentation: <a href="https://github.com/N-Friederich/napari-turbobox/tree/v0.1.2/docs"><code>docs/</code></a> (Sphinx sources).</p>
 <h2>Features</h2>
 <ul>
 <li><strong>One shared store.</strong> <code>BBoxDataStore</code> holds all boxes as one <code>(N, 2, D)</code>
@@ -395,7 +395,7 @@ native <code>.npy</code>/<code>.json</code> file.</li>
 that is one slice thick along the hidden axes.</p>
 <p>The panel can also be opened from Python:
 <code>viewer.window.add_plugin_dock_widget(&quot;napari-turbobox&quot;, &quot;BBox Control Panel&quot;)</code>.</p>
-<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.1/docs/screenshot-panel.png" alt="The XY viewer window: napari's layer controls and layer list on the left, the canvas with the selected box in the middle, and the BBox Control Panel on the right with the target layer, the box count, the quick-create buttons, the box list, import and export, and the advanced settings." /></p>
+<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.2/docs/screenshot-panel.png" alt="The XY viewer window: napari's layer controls and layer list on the left, the canvas with the selected box in the middle, and the BBox Control Panel on the right with the target layer, the box count, the quick-create buttons, the box list, import and export, and the advanced settings." /></p>
 <p>The panel manages the box layers of one viewer. Synchronized multi-view layouts
 are set up with the Python API below.</p>
 <h3>Python API: four synchronized viewers</h3>
@@ -486,7 +486,7 @@ array as nested lists. Import reads both formats, requires
 <code>D = layer.ndim</code>, and appends the boxes to the layer.</li>
 </ul>
 <h2>Tutorials</h2>
-<p>The Jupyter notebooks in <a href="https://github.com/N-Friederich/napari-turbobox/tree/v0.1.1/tutorials"><code>tutorials/</code></a> run as they are: each
+<p>The Jupyter notebooks in <a href="https://github.com/N-Friederich/napari-turbobox/tree/v0.1.2/tutorials"><code>tutorials/</code></a> run as they are: each
 application notebook downloads one public volume (verified against its
 published checksum), derives one box per object, loads the boxes into the
 synchronized four-viewer layout, replays a mouse drag, and exports COCO and
@@ -505,39 +505,39 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>tutorials/
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/tutorials/00_napari_turbobox_api.ipynb"><code>00_napari_turbobox_api</code></a></td>
+<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/tutorials/00_napari_turbobox_api.ipynb"><code>00_napari_turbobox_api</code></a></td>
 <td>the Python API on a synthetic volume</td>
 <td style="text-align:right">–</td>
 </tr>
 <tr>
-<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/tutorials/01_confocal_celegans_nuclei.ipynb"><code>01_confocal_celegans_nuclei</code></a></td>
+<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/tutorials/01_confocal_celegans_nuclei.ipynb"><code>01_confocal_celegans_nuclei</code></a></td>
 <td>confocal, <em>C. elegans</em> nuclei (Zenodo 5942575)</td>
 <td style="text-align:right">555</td>
 </tr>
 <tr>
-<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/tutorials/02_electron_microscopy_nucmm_z.ipynb"><code>02_electron_microscopy_nucmm_z</code></a></td>
+<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/tutorials/02_electron_microscopy_nucmm_z.ipynb"><code>02_electron_microscopy_nucmm_z</code></a></td>
 <td>serial-section EM, zebrafish nuclei (NucMM-Z)</td>
 <td style="text-align:right">606</td>
 </tr>
 <tr>
-<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/tutorials/03_micro_ct_nucmm_m.ipynb"><code>03_micro_ct_nucmm_m</code></a></td>
+<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/tutorials/03_micro_ct_nucmm_m.ipynb"><code>03_micro_ct_nucmm_m</code></a></td>
 <td>X-ray micro-CT, mouse cortex nuclei (NucMM-M)</td>
 <td style="text-align:right">282</td>
 </tr>
 <tr>
-<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/tutorials/04_light_sheet_cellseg3d_mouse_brain.ipynb"><code>04_light_sheet_cellseg3d_mouse_brain</code></a></td>
+<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/tutorials/04_light_sheet_cellseg3d_mouse_brain.ipynb"><code>04_light_sheet_cellseg3d_mouse_brain</code></a></td>
 <td>light-sheet, cleared mouse brain nuclei (CellSeg3D)</td>
 <td style="text-align:right">631</td>
 </tr>
 <tr>
-<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.1/tutorials/05_instant_sim_polii_clusters.ipynb"><code>05_instant_sim_polii_clusters</code></a></td>
+<td><a href="https://github.com/N-Friederich/napari-turbobox/blob/v0.1.2/tutorials/05_instant_sim_polii_clusters.ipynb"><code>05_instant_sim_polii_clusters</code></a></td>
 <td>instant-SIM, nuclei and RNA Pol II clusters (Hajiabadi et al. 2022), boxes from a threshold segmentation</td>
 <td style="text-align:right">38</td>
 </tr>
 </tbody>
 </table>
 <p>Each notebook's counts and a screenshot of the four views are in
-<a href="https://github.com/N-Friederich/napari-turbobox/tree/v0.1.1/tutorials/results"><code>tutorials/results/</code></a>.</p>
+<a href="https://github.com/N-Friederich/napari-turbobox/tree/v0.1.2/tutorials/results"><code>tutorials/results/</code></a>.</p>
 <h2>Application example: C. elegans nuclei</h2>
 <p><code>examples/celegans_workflow.py</code> applies napari-TurboBox to a public
 fluorescence microscopy volume of <em>C. elegans</em> nuclei:</p>
@@ -580,7 +580,7 @@ slices (64 COCO images, 64 YOLO files).</p>
 <p>The four views of this volume with all 555 boxes, taken at the end of the demo
 recording (the cyan outline marks the box that was dragged onto its nucleus
 and fitted to it there):</p>
-<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.1/docs/screenshot-views.png" alt="XY, XZ and YZ views of a stretch of the C. elegans larva with the boxes drawn on each view's slice, and the 3D view with every box as a wireframe." /></p>
+<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.2/docs/screenshot-views.png" alt="XY, XZ and YZ views of a stretch of the C. elegans larva with the boxes drawn on each view's slice, and the 3D view with every box as a wireframe." /></p>
 <h2>Generic workflow: from instance labels to boxes</h2>
 <p><code>examples/labels_to_boxes.py</code> shows the same steps for your own data: an
 instance label image (background 0, one integer per object) is turned into one
@@ -631,19 +631,14 @@ drawn during the measurement.</p>
 </table>
 <p>napari-TurboBox stays within the 33 ms budget (30 Hz) up to the largest tested
 count of 10,000 boxes, napari-bbox up to about 1,000.</p>
-<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.1/paper_results/main/Figure3_performance.png" alt="Figure 3 of the Application Note: update time versus number of boxes and views, memory, speed-up, distributions and image size." /></p>
+<p><img src="https://raw.githubusercontent.com/N-Friederich/napari-turbobox/v0.1.2/paper_results/main/Figure3_performance.png" alt="Figure 3 of the Application Note: update time versus number of boxes and views, memory, speed-up, distributions and image size." /></p>
 <p>The full protocol, the controls (idle waiting, full reassignment, memory and
 image size), the provenance of every run and the commands to reproduce it are
 in <a href="https://github.com/N-Friederich/napari-turbobox/blob/main/docs/benchmark.md"><code>docs/benchmark.md</code></a>. All numbers with their
 confidence intervals are in
 <a href="https://github.com/N-Friederich/napari-turbobox/blob/main/paper_results/RESULTS.md"><code>paper_results/RESULTS.md</code></a>.
-The benchmark numbers above were measured in the final run of 25 September 2026
-on napari 0.7.0, on the code state archived in <code>paper_results/</code>. Version 0.1.0
-differs from that state in four functions, as documented in <code>docs/benchmark.md</code>
-and <code>paper_results/environment/README.md</code>. Version 0.1.1 also changes six
-functions of the import and export code (<code>export.py</code>, <code>widget.py</code>) and how
-<code>layer.py</code> handles a click in <em>Add Rectangle</em> mode. The benchmark executes
-none of the changed code. The numbers were not re-measured for 0.1.1.</p>
+The benchmark numbers are the ones reported in the paper and correspond to
+version 0.1.0. Provenance and reproduction steps are in <code>docs/benchmark.md</code>.</p>
 <h2>Good to know</h2>
 <ul>
 <li><strong>Dimensions.</strong> Boxes are 2D or 3D and apply to all channels of an image.
@@ -712,7 +707,7 @@ An Application Note on napari-TurboBox is available as a preprint on arXiv
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.1.1</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.1.2</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -722,7 +717,7 @@ An Application Note on napari-TurboBox is available as a preprint on arXiv
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-11-26</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-02</li>
                                                 </ul>
                                             </div>
                                         </div>

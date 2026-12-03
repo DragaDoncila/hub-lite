@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.1.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.1.1</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-11-30</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-02</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -209,7 +209,11 @@
                                 <div class="flex items-center justify-between mb-sds-xxl">
                                     <div class="Markdown_markdown__QZ95j">
 
-                                        <p>napari-aft measures how well fibers are aligned in microscopy images. It brings
+                                        <p><a href="https://pypi.org/project/napari-aft"><img src="https://img.shields.io/pypi/v/napari-aft.svg" alt="PyPI" /></a>
+<a href="https://napari-hub.org/plugins/napari-aft"><img src="https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/napari-aft" alt="napari hub" /></a>
+<a href="https://github.com/DBI-INFRA/napari-aft/blob/main/LICENSE"><img src="https://img.shields.io/pypi/l/napari-aft.svg" alt="License" /></a>
+<a href="https://doi.org/10.5281/zenodo.24690093"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24690093.svg" alt="DOI" /></a></p>
+<p>napari-aft measures how well fibers are aligned in microscopy images. It brings
 <strong>AFT (Alignment by Fourier Transform)</strong>
 (<a href="https://doi.org/10.3389/fcomp.2021.745831">Marcotti et al., 2021</a>) to
 <a href="https://napari.org">napari</a>.</p>
@@ -252,6 +256,9 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"napa
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"napari-aft[cellpose]"</span>
 </pre></div>
 </code></pre>
+<p>If you installed napari with conda (for example
+<code>conda install -c conda-forge napari pyqt</code>), use <code>pip install napari-aft</code> without <code>[all]</code>.
+The <code>[all]</code> extra adds a second copy of Qt from pip, and napari then fails to start.</p>
 <h2>Quick start</h2>
 <ol>
 <li>Start napari and open <em>File &gt; Open Sample &gt; napari-aft &gt; Actin-stained fibroblast</em>.</li>
@@ -261,11 +268,12 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"napa
 <li>To see the effect of parameters on the result more systematically, open the <em>Parameter search</em> tab and click <strong>Scan</strong> to compare window sizes.</li>
 </ol>
 <p>To analyze your own images, open them in napari and pick them under <em>Input</em>.</p>
-<p><a href="https://github.com/user-attachments/assets/d71a3a5f-00fa-416e-b422-a657371ebcac">https://github.com/user-attachments/assets/d71a3a5f-00fa-416e-b422-a657371ebcac</a></p>
+<p><a href="https://github.com/user-attachments/assets/9ac05d2c-26f2-4968-a08d-7a6029490a99">https://github.com/user-attachments/assets/9ac05d2c-26f2-4968-a08d-7a6029490a99</a></p>
 <h2>Documentation</h2>
 <p>For more detailed documentation, please refer to the <a href="https://github.com/DBI-INFRA/napari-aft/blob/main/docs/usage.md">user guide</a>.</p>
 <h2>Citation</h2>
-<p>If you use napari-aft, please cite the AFT paper:</p>
+<p>If you use napari-aft, please cite the software
+(<a href="https://doi.org/10.5281/zenodo.24690093">doi:10.5281/zenodo.24690093</a>) and the AFT paper:</p>
 <blockquote>
 <p>Marcotti S, Belo de Freitas D, Troughton LD, Kenny FN, Shaw TJ, Stramer BM, Oakes PW (2021).
 <em>A Workflow for Rapid Unbiased Quantification of Fibrillar Feature Alignment in Biological Images.</em>
@@ -295,7 +303,7 @@ licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.1.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.1.1</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -305,7 +313,7 @@ licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-11-30</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-02</li>
                                                 </ul>
                                             </div>
                                         </div>
