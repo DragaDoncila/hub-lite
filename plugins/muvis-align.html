@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.8.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.8.1</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-12-07</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-10</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pydantic>=2</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">scikit-learn</li><li class="MetadataList_textItem__KKmMN">threadpoolctl</li><li class="MetadataList_textItem__KKmMN">dask>=2024.8.0</li><li class="MetadataList_textItem__KKmMN">tifffile>=2023.9.26</li><li class="MetadataList_textItem__KKmMN">napari-meta-tiff>=0.2.1</li><li class="MetadataList_textItem__KKmMN">imagecodecs</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">ome-zarr</li><li class="MetadataList_textItem__KKmMN">ngff-zarr>=0.50.0</li><li class="MetadataList_textItem__KKmMN">ome-zarr-models>=1.9.0</li><li class="MetadataList_textItem__KKmMN">fair-metadata-integration>=0.12.0</li><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">tqdm</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher>=0.1.56</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">spatial-image</li><li class="MetadataList_textItem__KKmMN">magic-class</li><li class="MetadataList_textItem__KKmMN">platformdirs</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher[ants,itk-elastix]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">probreg; (python_version < "3.13" and sys_platform != "win32") and extra == "all"</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pydantic>=2</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">scikit-learn</li><li class="MetadataList_textItem__KKmMN">threadpoolctl</li><li class="MetadataList_textItem__KKmMN">dask>=2024.8.0</li><li class="MetadataList_textItem__KKmMN">tifffile>=2023.9.26</li><li class="MetadataList_textItem__KKmMN">napari-meta-tiff>=0.2.3</li><li class="MetadataList_textItem__KKmMN">imagecodecs</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">ome-zarr</li><li class="MetadataList_textItem__KKmMN">ngff-zarr>=0.50.0</li><li class="MetadataList_textItem__KKmMN">ome-zarr-models>=1.9.0</li><li class="MetadataList_textItem__KKmMN">fair-metadata-integration>=0.13.0</li><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">tqdm</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher>=0.1.60</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">spatial-image</li><li class="MetadataList_textItem__KKmMN">magic-class</li><li class="MetadataList_textItem__KKmMN">platformdirs</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher[ants,itk-elastix]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">probreg; (python_version < "3.13" and sys_platform != "win32") and extra == "all"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -257,6 +257,9 @@ and CPD), use:</p>
 </code></pre>
 <p>The command-line script, example project files and notebooks are in this repository,
 not the pip package: see the <a href="https://ccp-volume-em.github.io/muvis-align/">documentation</a>.</p>
+<p>To upgrade, update the plugin in napari's plugin manager, or run <code>pip install -U muvis-align</code>. From 0.8.0 the plugin
+and the command line use one project file; a former command-line parameter file (with <code>general</code> and <code>operations</code>)
+needs converting, as the <a href="https://ccp-volume-em.github.io/muvis-align/#upgrading">upgrade notes</a> explain.</p>
 <h3>For AI coding agents</h3>
 <p>A skill teaches coding agents to use muvis-align: choosing settings, writing project files and calling it
 from Python. In Claude Code:</p>
@@ -296,7 +299,7 @@ All changes are directed and approved by a maintainer, and checked by automated 
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.8.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.8.1</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -306,7 +309,7 @@ All changes are directed and approved by a maintainer, and checked by automated 
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-12-07</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-10</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -403,7 +406,7 @@ All changes are directed and approved by a maintainer, and checked by automated 
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pydantic>=2</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">scikit-learn</li><li class="MetadataList_textItem__KKmMN">threadpoolctl</li><li class="MetadataList_textItem__KKmMN">dask>=2024.8.0</li><li class="MetadataList_textItem__KKmMN">tifffile>=2023.9.26</li><li class="MetadataList_textItem__KKmMN">napari-meta-tiff>=0.2.1</li><li class="MetadataList_textItem__KKmMN">imagecodecs</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">ome-zarr</li><li class="MetadataList_textItem__KKmMN">ngff-zarr>=0.50.0</li><li class="MetadataList_textItem__KKmMN">ome-zarr-models>=1.9.0</li><li class="MetadataList_textItem__KKmMN">fair-metadata-integration>=0.12.0</li><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">tqdm</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher>=0.1.56</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">spatial-image</li><li class="MetadataList_textItem__KKmMN">magic-class</li><li class="MetadataList_textItem__KKmMN">platformdirs</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher[ants,itk-elastix]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">probreg; (python_version < "3.13" and sys_platform != "win32") and extra == "all"</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pydantic>=2</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scipy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">scikit-learn</li><li class="MetadataList_textItem__KKmMN">threadpoolctl</li><li class="MetadataList_textItem__KKmMN">dask>=2024.8.0</li><li class="MetadataList_textItem__KKmMN">tifffile>=2023.9.26</li><li class="MetadataList_textItem__KKmMN">napari-meta-tiff>=0.2.3</li><li class="MetadataList_textItem__KKmMN">imagecodecs</li><li class="MetadataList_textItem__KKmMN">zarr</li><li class="MetadataList_textItem__KKmMN">ome-zarr</li><li class="MetadataList_textItem__KKmMN">ngff-zarr>=0.50.0</li><li class="MetadataList_textItem__KKmMN">ome-zarr-models>=1.9.0</li><li class="MetadataList_textItem__KKmMN">fair-metadata-integration>=0.13.0</li><li class="MetadataList_textItem__KKmMN">matplotlib</li><li class="MetadataList_textItem__KKmMN">tqdm</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher>=0.1.60</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">spatial-image</li><li class="MetadataList_textItem__KKmMN">magic-class</li><li class="MetadataList_textItem__KKmMN">platformdirs</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">multiview-stitcher[ants,itk-elastix]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">probreg; (python_version < "3.13" and sys_platform != "win32") and extra == "all"</li></ul>
                                             </div>
                                         </div>
                                     </div>

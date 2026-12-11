@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.4.1</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.4.3</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-11-24</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-10</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -112,7 +112,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Plugin type<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=writer">Writer</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=widget">Widget</a></li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=writer">Writer</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=widget">Widget</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=sample_data">Sample_data</a></li></ul>
                                     </div>
                                 </div>
                                 <div class="text-sm">
@@ -256,53 +256,76 @@ https://napari.org/stable/plugins/index.html
 </code></pre>
 </li>
 <li>
-<p>Drag and drop your image into the viewer (or use <strong>File &gt; Open File(s)...</strong>).</p>
+<p>Drag and drop your image into the viewer (or use <strong>File &gt; Open samples &gt; Make sample data (napari-point-proofread)</strong>).</p>
 </li>
 <li>
 <p>If you have prediction points, also load the CSV file.</p>
 </li>
 </ol>
+<blockquote>
+<p>The plugin will use the features column <code>class</code> to color points by class and <code>probability</code> to filter predictions by probability.</p>
+</blockquote>
 <p><img src="docs/images/step-1-load-data.png" alt="Screenshot placeholder: napari with raw image and optional CSV loaded" /></p>
 <h3>2. Open the plugin widgets</h3>
 <ol>
 <li>Open <strong>Plugins &gt; Point Proofread &gt; Manual Proofread</strong>.</li>
 <li>(Optional) Open <strong>Plugins &gt; Point Proofread &gt; Proofread Predictions (from csv)</strong> if you want to review model predictions.</li>
 </ol>
-<p><img src="docs/images/step-2-open-widgets.png" alt="Screenshot placeholder: plugin menu showing both widgets" /></p>
-<h3>3. Prepare the image for proofreading</h3>
+<h3>2. Prepare the image for proofreading</h3>
 <p>In <strong>Manual Proofread</strong>:</p>
 <ol>
+<li>Open <strong>Plugins &gt; Point Proofread &gt; Prepare image space for proofreading</strong>.</li>
 <li>Select your image in <strong>Image layer</strong>.</li>
-<li>Click <strong>Convert to RGB</strong> (for 4D channel-first/channel-middle data).</li>
-<li>Click <strong>Normalize (perc=99)</strong> to improve visibility.</li>
-<li>Use <strong>Contrast max</strong> and <strong>ZYX scale</strong> sliders as needed.</li>
-<li>(Optional) Click <strong>Make grid</strong> to create a labeled grid overlay for systematic review.</li>
+<li>Choose you channel axis in <strong>Channel axis</strong>. Then click <strong>Convert to RGB</strong> to create a new RGB layer for proofreading.</li>
+<li>Click <strong>Normalize per Channel (perc=99)</strong> to improve visibility.</li>
+<li>Use <strong>Contrast max</strong> and <strong>ZYX scale</strong> sliders as needed. This will scale everything in the viewer, including points and grid overlays.</li>
 </ol>
-<p>Tip: In napari layer list, right-click an RGB layer and use <strong>Split RGB</strong> when needed (often helpful for 3D inspection).</p>
-<p><img src="docs/images/step-3-image-prep.png" alt="Screenshot placeholder: Manual Proofread panel and adjusted image view" /></p>
-<h3>4. Add or edit proofreading points</h3>
+<p><img src="docs/images/step-2-image-prep.png" alt="Prepared sample image with image controls" /></p>
+<blockquote>
+<p>Tip: In the napari layer list, right-click an RGB layer and use <strong>Split RGB</strong> when needed (useful for multichannel data).</p>
+</blockquote>
+<h3>3. Add a grid overlay</h3>
 <ol>
-<li>Create or select a <strong>Points</strong> layer.</li>
-<li>In <strong>Point Layer Tools</strong>, set <strong>Point size</strong> for better visibility.</li>
-<li>(Optional) Enable <strong>Enable class annotation</strong>.</li>
-<li>Choose a class number and use <strong>Assign class to selected</strong> to label points.</li>
+<li>Open <strong>Plugins &gt; Point Proofread &gt; Proofreading Tools</strong>.</li>
+<li>select the image in <strong>Image shape for grid</strong>, choose the number of bins along x and y, then click <strong>make grid</strong>. The labeled grid helps you review the image area by area.</li>
 </ol>
-<p><img src="docs/images/step-4-points-annotation.png" alt="Screenshot placeholder: points editing and class annotation controls" /></p>
-<h3>5. Review prediction CSV points by confidence (optional)</h3>
+<p><img src="docs/images/step-3-grid-overlay.png" alt="Image with a labeled grid overlay" /></p>
+<blockquote>
+<p>Tip: We created this grid overlay to help you proofread large images in a systematic way. You can hide the grid overlay when not needed. You can now also use the built-in <strong>Grid Overlay</strong> in napari (see <strong>View &gt; CoordinateGrid</strong>).</p>
+</blockquote>
+<h3>4. Add and classify proofreading points</h3>
+<p>Create or select a <strong>Points</strong> layer. In <strong>Point Layer Tools</strong>, choose the layer and adjust <strong>Point size</strong> as needed. Enable <strong>Enable class annotation</strong> to color points by class and display their class number.</p>
+<p>Choose a class with <strong>Current class</strong>. New points will use that class. To label existing points, select them in the viewer and click <strong>Assign class to selected</strong>.</p>
+<p><img src="docs/images/step-4-points-annotation.png" alt="Points displayed with class labels and annotation controls" /></p>
+<h4>You need to go <strong>faaast</strong> to assign classes?</h4>
+<p>To review points one at a time, enable <strong>class navigation mode</strong>. The viewer selects the first point and centers the view on it. Use the arrow keys while the napari canvas is focused:</p>
+<ul>
+<li><strong>Left / Right</strong>: select the previous or next point.</li>
+<li><strong>Up / Down</strong>: decrease or increase the selected point's class by one.</li>
+</ul>
+<p>The class change is applied directly to the selected point, and the displayed class number and color update with it. You can create a <strong>Points</strong> layer with the <strong>Add points</strong> tool and click in the canvas to add points; new points inherit <strong>Current class</strong>.</p>
+<p><img src="docs/images/class-navigation-mode.gif" alt="Gif to show class navigation mode" /></p>
+<h3>5. Filter prediction points by probability (optional)</h3>
 <p>In <strong>Proofread Predictions (from csv)</strong>:</p>
 <ol>
+<li>Open <strong>Plugins &gt; Point Proofread &gt; Post Processing filter</strong>.</li>
 <li>Select the loaded prediction points layer.</li>
-<li>Adjust <strong>Min probability</strong>.</li>
-<li>Click <strong>Threshold probability (csv)</strong> to create/update a filtered layer (<code>threshold_prob</code>).</li>
+<li>Set <strong>Min probability</strong> (if your model outputs probabilities) and/or, <strong>Min distance</strong> to suppress nearby detections</li>
+<li>Click <strong>Threshold probability (CSV)</strong> to create or update a filtered layer named after the source layer with <code>_thresholded</code> appended.</li>
 </ol>
-<p><img src="docs/images/step-5-threshold-predictions.png" alt="Screenshot placeholder: thresholded prediction points layer" /></p>
-<h3>6. Save your corrected points</h3>
+<p><img src="docs/images/step-5-threshold-predictions.png" alt="Prediction points filtered by probability" /></p>
+<h3>6. Compute the F1 score</h3>
+<p>Open <strong>Plugins &gt; Point Proofread &gt; Compute score between annotation and detection</strong>. Select the manual annotation layer and prediction layer, set the <strong>greedy threshold</strong> (maximum matching distance in world coordinates), then click <strong>Show greedy matching</strong>. The widget reports the F1 score, true positives, false positives, false negatives, and class-aware scores when both layers have class features. A matching-results layer is added to the viewer to visualize the matches.</p>
+<p><img src="docs/images/step-6-f1-score.png" alt="F1 score and matching results" /></p>
+<blockquote>
+<p>Tip: Those matching depends on the actual <code>layer.transform</code> of the layers. If you have scaled the image, make sure that it corresponds to isotropic scaling in the viewer. Otherwise, the matching may be incorrect.</p>
+</blockquote>
+<h3>7. Save your corrected points</h3>
 <ol>
 <li>Select your final points layer.</li>
 <li>Save as CSV from napari.</li>
-<li>In the save dialog, set <strong>Files of type</strong> to <strong>Point Proofread (*.csv)</strong> (as shown in the image). Otherwise, values that should remain integers (for example, class labels) may not be saved correctly.</li>
+<li>In the save dialog, set <strong>Files of type</strong> to <strong>Point Proofread (*.csv)</strong>. Otherwise, values that should remain integers (for example, class labels) may not be saved correctly.</li>
 </ol>
-<p><img src="docs/images/step-6-save-csv.png" alt="Screenshot placeholder: saving points layer to CSV" /></p>
 <h2>Developer Setup</h2>
 <p>After cloning the repository, you can set up a development environment with conda:</p>
 <h3>pip</h3>
@@ -351,7 +374,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.4.1</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.4.3</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -361,7 +384,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-11-24</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-10</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -408,7 +431,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">Plugin
                                                     type<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=writer">Writer</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=widget">Widget</a></li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=writer">Writer</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=widget">Widget</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=sample_data">Sample_data</a></li></ul>
                                             </div>
                                         </div>
                                         <div class="text-sm">
