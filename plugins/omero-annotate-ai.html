@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.6.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.6.1</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-12-10</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-14</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -215,7 +215,8 @@
 <a href="https://github.com/Leiden-Cell-Observatory/omero_annotate_ai/actions"><img src="https://github.com/Leiden-Cell-Observatory/omero_annotate_ai/actions/workflows/ci.yml/badge.svg" alt="CI/CD" /></a>
 <a href="https://leiden-cell-observatory.github.io/omero_annotate_ai/"><img src="https://github.com/Leiden-Cell-Observatory/omero_annotate_ai/actions/workflows/docs.yml/badge.svg" alt="Documentation" /></a>
 <a href="https://pixi.sh"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/prefix-dev/pixi/main/assets/badge/v0.json" alt="Pixi Badge" /></a>
-<a href="https://github.com/Leiden-Cell-Observatory/omero_annotate_ai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Leiden-Cell-Observatory/omero_annotate_ai" alt="License" /></a></p>
+<a href="https://github.com/Leiden-Cell-Observatory/omero_annotate_ai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Leiden-Cell-Observatory/omero_annotate_ai" alt="License" /></a>
+<a href="https://doi.org/10.5281/zenodo.25051719"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25051719.svg" alt="DOI" /></a></p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
   <img src="docs/images/logo.svg" alt="OMERO Annotate.AI logo" width="120" align="right">
@@ -234,11 +235,11 @@ want to annotate; both can live in one environment.</p>
 <p><strong>For the Jupyter and marimo notebooks</strong> (widgets, <code>ts.annotate()</code>):</p>
 <pre><code class="language-bash"><div class="highlight"><pre><span></span><span class="c1"># Recommended: pixi</span>
 pixi<span class="w"> </span>init<span class="w"> </span>myproject<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>myproject
-pixi<span class="w"> </span>add<span class="w"> </span>micro_sam<span class="w"> </span>jupyterlab
+pixi<span class="w"> </span>add<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>omero-py<span class="w"> </span>micro_sam<span class="w"> </span>jupyterlab
 pixi<span class="w"> </span>add<span class="w"> </span>--pypi<span class="w"> </span><span class="s2">"omero-annotate-ai[notebooks]"</span>
 
 <span class="c1"># Or: conda + pip</span>
-conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>micro_sam<span class="w"> </span>jupyterlab
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>omero-py<span class="w"> </span>micro_sam<span class="w"> </span>jupyterlab
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"omero-annotate-ai[notebooks]"</span>
 
 <span class="c1"># Or: pip only (micro-SAM and napari from PyPI)</span>
@@ -397,6 +398,11 @@ pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span
 <p><strong>Maarten Paul</strong>, <a href="mailto:m.w.paul@lacdr.leidenuniv.nl">m.w.paul@lacdr.leidenuniv.nl</a></p>
 <p>Developed at the <a href="https://github.com/Leiden-Cell-Observatory">Leiden Cell Observatory</a> within the
 <a href="https://github.com/NL-BioImaging">NL-BioImaging</a> infrastructure, funded by NWO.</p>
+<h2>Cite</h2>
+<p>Each release is archived on Zenodo. Cite the version you used; version 0.6.0 is
+<a href="https://doi.org/10.5281/zenodo.25051720">10.5281/zenodo.25051720</a>.
+<a href="https://doi.org/10.5281/zenodo.25051719">10.5281/zenodo.25051719</a> stands for all versions and
+resolves to the latest. See also <a href="CITATION.cff"><code>CITATION.cff</code></a>.</p>
 <h2>License</h2>
 <p>GNU General Public License v2.0 or later (GPL-2.0-or-later); see <a href="LICENSE">LICENSE</a>.
 The package builds on <a href="https://github.com/ome/omero-py">omero-py</a> (GPL-2.0-or-later) and
@@ -417,7 +423,7 @@ license. Releases up to and including 0.4.x were published under Apache-2.0.</p>
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.6.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.6.1</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -427,7 +433,7 @@ license. Releases up to and including 0.4.x were published under Apache-2.0.</p>
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-12-10</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-14</li>
                                                 </ul>
                                             </div>
                                         </div>
