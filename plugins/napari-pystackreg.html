@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.1.4</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.2.0</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2023-01-15</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-17</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -144,7 +144,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Python versions supported<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.8">3.8</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.9">3.9</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.10">3.10</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.10">3.10</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
                                     </div>
                                 </div>
                                 <div class="text-sm">
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">magicgui</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pystackreg (>=0.2.6)</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">napari ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pyqt5 ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pytest ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pytest-cov ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pytest-qt ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">tox ; extra == 'testing'</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pystackreg>=0.3.0</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">napari[qt]; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -244,6 +244,7 @@ bilinear transformation when using &quot;previous&quot; image as reference image
 separately to its respective previous image (and use the already transformed previous image as reference for the
 next image).</p>
 <h2>Installation</h2>
+<p><code>napari-pystackreg</code> requires Python 3.10 or newer and <a href="https://github.com/glichtner/pystackreg">pystackreg</a> 0.3.0 or newer.</p>
 <p>You can install <code>napari-pystackreg</code> via <a href="https://pypi.org/project/pip/">pip</a> from <a href="https://pypi.org/">PyPI</a>:</p>
 <pre><code><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">napari</span><span class="o">-</span><span class="n">pystackreg</span>
 </pre></div>
@@ -267,7 +268,7 @@ next image).</p>
 </pre></div>
 </code></pre>
 <p>Then, load an image stack (e.g. via <code>File &gt; Open Image...</code>) that you want to register. You can also use the example
-stack provided by the pluging (<code>File &gt; Open Sample &gt; napari-pystackreg: PC12 moving example</code>).
+stack provided by the plugin (<code>File &gt; Open Sample &gt; napari-pystackreg: PC12 moving example</code>).
 Then, select the <code>napari-pystackreg</code> plugin from the <code>Plugins &gt; napari-pystackreg: pystackreg</code> menu.</p>
 <p><img src="https://github.com/glichtner/napari-pystackreg/raw/main/docs/ui-initial.png" alt="" /></p>
 <h3>User Interface Options</h3>
@@ -293,6 +294,8 @@ Then, select the <code>napari-pystackreg</code> plugin from the <code>Plugins &g
 <li><code>Moving-average stack before register</code>: Apply a moving average to the stack before registration. This can be useful to
 reduce noise in the stack (if the signal-to-noise ratio is very low). The moving average is applied to the stack only
 for determining the transformation matrices, but not for the actual transforming of the stack.</li>
+<li><code>Threads</code>: The number of threads that register and transform the frames. More threads are faster and need more
+memory. The result does not depend on the number of threads.</li>
 <li><code>Transformation matrix file</code>: Transformation matrices can be saved to or loaded from a file for permanent storage.</li>
 </ul>
 <h3>Reference frame</h3>
@@ -311,6 +314,12 @@ still contain the original frames (however registered), but not the averaged fra
 <p>When selecting the <code>Moving-average stack before register</code> option, the number of frames to use for the moving average can
 be set via the spinbox below the option.</p>
 <p><img src="https://github.com/glichtner/napari-pystackreg/raw/main/docs/ui-moving-average.png" alt="" /></p>
+<h3>Threads</h3>
+<p>By default, the frames are registered and transformed one after the other. With more than one thread, several frames
+are processed at the same time, which is faster on a computer with several CPU cores. The result is identical for
+every number of threads. Each thread needs working memory for one registration (about 14 images of the frame size in
+double precision, i.e. about 28 MB for frames of 512 x 512 pixels and about 450 MB for frames of 2048 x 2048 pixels),
+so use fewer threads for very large frames.</p>
 <h3>Transformation matrix file</h3>
 <p>The transformation matrices can be saved to or loaded from a file for permanent storage. This can be useful if you want
 to apply the same transformation to another stack (e.g. a different channel of the same sample). The transformation
@@ -332,12 +341,18 @@ new layer will be the name of the original stack with the prefix <code>Registere
 <p><img src="https://github.com/glichtner/napari-pystackreg/raw/main/docs/ui-transformed.png" alt="" /></p>
 <p>Finally, the <code>Register &amp; Transform</code> button will perform both the registration and transformation steps in one go.</p>
 <hr />
+<h2>Changelog</h2>
+<p>See <a href="https://github.com/glichtner/napari-pystackreg/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
 <h2>Contributing</h2>
 <p>Contributions are very welcome. Tests can be run with <a href="https://tox.readthedocs.io/en/latest/">tox</a>, please ensure
 the coverage at least stays the same before you submit a pull request.</p>
 <h2>License</h2>
 <p>Distributed under the terms of the <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache Software License 2.0</a> license,
 &quot;napari-pystackreg&quot; is free and open source software.</p>
+<p>This license covers the code of the plugin only. The registration itself is done by
+<a href="https://github.com/glichtner/pystackreg">pystackreg</a>, which is installed as a dependency and is licensed separately:
+since version 0.3.0 under the GNU General Public License, version 3 or later. Its terms apply when you redistribute
+the plugin together with pystackreg.</p>
 <h2>Issues</h2>
 <p>If you encounter any problems, please <a href="https://github.com/glichtner/napari-pystackreg/issues">file an issue</a> along with a detailed description.</p>
 <h2>Acknowledgments</h2>
@@ -357,7 +372,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.1.4</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.2.0</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -367,7 +382,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2023-01-15</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-17</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -445,7 +460,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">Python versions
                                                     supported<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.8">3.8</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.9">3.9</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.10">3.10</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.10">3.10</a></li><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?python=3.11">3.11</a></li></ul>
                                             </div>
                                         </div>
                                         <div class="text-sm">
@@ -464,7 +479,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">magicgui</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pystackreg (>=0.2.6)</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">napari ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pyqt5 ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pytest ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pytest-cov ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">pytest-qt ; extra == 'testing'</li><li class="MetadataList_textItem__KKmMN">tox ; extra == 'testing'</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">pystackreg>=0.3.0</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">scikit-image</li><li class="MetadataList_textItem__KKmMN">napari[qt]; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li></ul>
                                             </div>
                                         </div>
                                     </div>
