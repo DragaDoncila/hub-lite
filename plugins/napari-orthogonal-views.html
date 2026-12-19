@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.5.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.6.0</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-12-03</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-18</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -112,7 +112,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Plugin type<!-- -->:</p>
-                                        
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=widget">Widget</a></li></ul>
                                     </div>
                                 </div>
                                 <div class="text-sm">
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">napari<0.10,>=0.6.5</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">napari[qt]; extra == "testing"</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">napari<0.11,>=0.6.6</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">napari[qt]; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pyqt6<6.12; extra == "testing"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -220,7 +220,7 @@
 <p>A napari plugin for dynamically displaying orthogonal views and syncing events between the different viewers.</p>
 <hr />
 <p>This <a href="https://github.com/napari/napari">napari</a> plugin was generated with <a href="https://copier.readthedocs.io/en/stable/">copier</a> using the <a href="https://github.com/napari/napari-plugin-template">napari-plugin-template</a>.</p>
-<p><img src="https://github.com/user-attachments/assets/9d1ea326-866d-4af7-9ea6-8e56046cf6f2" alt="orthoviews" /></p>
+<img width="1000" height="631" alt="orthoviews" src="https://github.com/user-attachments/assets/682a7e24-c668-4cd3-8ad7-444e1e902ee3" />
 <!--
 Don't miss the full getting started guide to set up your new package:
 https://github.com/napari/napari-plugin-template#getting-started
@@ -230,7 +230,11 @@ https://napari.org/stable/plugins/index.html
 -->
 <p>This plugin is based on this <a href="https://napari.org/dev/gallery/multiple_viewer_widget.html">example</a>, with extra display and synchronization functionalities. The crosshair overlay is based on <a href="https://github.com/napari/napari/pull/8017">this</a> and <a href="https://github.com/napari/napari/blob/9d0c449553eaf1acc3be1bf9bc0c8b3eec05afc6/examples/dev/overlays.py">this</a> example.</p>
 <h2>Installation</h2>
-<p>You can install the latest development version of <code>napari-orthogonal-views</code> via <a href="https://pypi.org/project/pip/">pip</a>:</p>
+<p>You can install <code>napari-orthogonal-views</code> via <a href="https://pypi.org/project/pip/">pip</a>:</p>
+<pre><code><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">napari</span><span class="o">-</span><span class="n">orthogonal</span><span class="o">-</span><span class="n">views</span>
+</pre></div>
+</code></pre>
+<p>To install the latest development version:</p>
 <pre><code><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">git</span><span class="o">+</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">AnniekStok</span><span class="o">/</span><span class="n">napari</span><span class="o">-</span><span class="n">orthogonal</span><span class="o">-</span><span class="n">views</span><span class="o">.</span><span class="n">git</span>
 </pre></div>
 </code></pre>
@@ -243,7 +247,17 @@ https://napari.org/stable/plugins/index.html
 <li>Remove Orthogonal Views</li>
 </ul>
 <p>Once shown, it can also be popped up or collapsed using the checkbox in the bottom right corner 'Show orthogonal views'.
-Alternatively, you can show the orthogonal views via the console:</p>
+The size of the orthogonal view windows can be adjusted by clicking and dragging the small dot in between the views, optionally one or two views can be hidden entirely.
+Pressing <code>T</code> on the keyboard will center all views to the current mouse location.</p>
+<p>By default, all events (including label editing such as painting) are synced across all views. The different views share the same underlying data array and undo/redo history.</p>
+<h3>Extra controls and options</h3>
+<p>The checkboxes in the bottom right corner can be used to toggle the crosshair overlay and axis labels, and to switch camera and display syncing on and off. With camera syncing on, the camera zoom, center, and angles (in 3D only) are synced. Angle syncing ensures that the orthogonal canvases display 90 degree rotations of the views. Turning on display mode syncing ensures that all canvases sync the 2D/3D display, grid mode, and reset function.
+Turning on the crosshair display creates different overlays depending on the viewed dimensions and the rendering type (2D or 3D). In 2D, the axis positions are indicated as crosshairs representing a plane normal to that axis. The position of the line thus indicates the position along its corresponding axis (not the axis itself). Moving the slider of the right ortho view (which slices along x) moves the cyan crosshair horizontally (along x). The non-displayed axis (the one that is moved by the slider) is represented as a colored border around the canvas. In 3D, the 1D crosshairs become 2D planes.</p>
+<p>The 'Orthoslicing' tab offers plane and range slicing in 3D. In 'slice' mode, a plane is rendered for each activated axis, according to its current position. In 'range' mode, you can set the bounds of each pair of clipping planes to 'crop' the 3D view. Orthoslicing is considered an experimental feature of the plugin.</p>
+<p>The 'Screen recording' tab offers a quick way to save a stitched image of the viewer with its orthogonal views. It is also possible to slide along a given axis and record a movie that is saved as a .avi file.</p>
+<img width="1000" height="631" alt="orthoslicing" src="https://github.com/user-attachments/assets/7bca8534-ef5c-4175-b51a-d6fd189e3f80" />
+<h3>Advanced usage</h3>
+<p>You can access the orthogonal views via the console:</p>
 <pre><code><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">napari_orthogonal_views.ortho_view_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">show_orthogonal_views</span>
 <span class="n">show_orthogonal_views</span><span class="p">(</span><span class="n">viewer</span><span class="p">)</span>
 </pre></div>
@@ -255,10 +269,7 @@ Alternatively, you can show the orthogonal views via the console:</p>
 <span class="n">Out</span><span class="p">[</span><span class="mi">6</span><span class="p">]:</span> <span class="kc">True</span>
 </pre></div>
 </code></pre>
-<p>The size of the orthogonal view windows can be adjusted by clicking and dragging the small dot in between the views, optionally one or two views can be hidden entirely. The checkboxes in the bottom right corner can be used to show the crosshair overlay or for more control over camera zoom and axis center syncing.
-Pressing <code>T</code> on the keyboard will center all views to the current mouse location.</p>
-<p>By default, all events (including label editing such as painting) are synced across all views. The different views share the same underlying data array and undo/redo history.</p>
-<h2>Syncing properties</h2>
+<h4>Syncing properties</h4>
 <p>By default, all layer properties should be synced between the layer on the main viewer and the orthoviews. However, it is possible to have more finegrained control over the synced properties via the <code>set_sync_filters</code> function, as long as it is specified <em>before</em> the orthogonal views are activated.</p>
 <p>For example, to disable syncing of all properties on Tracks layers and specifically the <code>contour</code> property on Labels layers:</p>
 <pre><code><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">napari_orthogonal_views.ortho_view_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">_get_manager</span>
@@ -277,7 +288,7 @@ Pressing <code>T</code> on the keyboard will center all views to the current mou
 </pre></div>
 </code></pre>
 <p>Then add 3D data (e.g. File &gt; Open Sample &gt; napari builtins &gt; Balls (3D)). Activate the labels layer and change the contour value. You should see that the contour property is not synced from main viewer to orthoviews now.</p>
-<h2>Layer hooks</h2>
+<h4>Layer hooks</h4>
 <p>Some syncing cannot be expressed as a property copy: painting on a Labels layer, undo/redo, and the point selection each need their own wiring, because they do not emit an event that the property syncing can pick up. These are implemented as <em>layer hooks</em> in <code>layer_sync_hooks.py</code>, and are installed automatically.</p>
 <p>A hook is called once per layer, per orthogonal view:</p>
 <pre><code class="language-python"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_hook</span><span class="p">(</span><span class="n">orig_layer</span><span class="p">,</span> <span class="n">copied_layer</span><span class="p">):</span>
@@ -288,7 +299,7 @@ Pressing <code>T</code> on the keyboard will center all views to the current mou
 </pre></div>
 </code></pre>
 <p>Layers can be removed while the orthogonal views stay open, so a hook has to report what it did. It returns an iterable mixing <code>(signal, handler)</code> pairs it connected and zero-argument callables that undo anything else; returning <code>None</code> means it left nothing behind.</p>
-<h3>Adding behavior</h3>
+<h5>Adding behavior</h5>
 <p><code>register_layer_hook</code> attaches an extra hook to a layer type. This can be useful if you want the main viewer to respond in a certain way to events of specific layer (sub)classes occuring on the ortho views. For example:</p>
 <pre><code class="language-python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">napari_orthogonal_views.ortho_view_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">_get_manager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">napari.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Labels</span>
@@ -311,7 +322,7 @@ Pressing <code>T</code> on the keyboard will center all views to the current mou
 </pre></div>
 </code></pre>
 <p>allows the original layer in the main viewer to respond to click events in the ortho views. The property 'selected_label' will then automatically sync to the ortho views as well.</p>
-<h3>Overriding the built-in behavior</h3>
+<h5>Overriding the built-in behavior</h5>
 <p>The built-in hooks are keyed by name (<code>layer_tool</code>, <code>labels_undo_redo</code>, <code>labels_paint</code>, <code>points_selection</code>) so a single one can be replaced without disturbing the others. Use this to keep the default behavior and add to it:</p>
 <pre><code class="language-python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">napari_orthogonal_views.layer_sync_hooks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sync_labels_paint</span>
 
@@ -328,10 +339,14 @@ Pressing <code>T</code> on the keyboard will center all views to the current mou
 </pre></div>
 </code></pre>
 <p>Passing <code>None</code> disables a built-in entirely. <code>set_layer_hook</code> and <code>register_layer_hook</code> may be called after the orthogonal views are shown; the change then applies to layers added from that point on.</p>
-<h2>Changing the ortho view layer counterparts</h2>
-<p>By default, the plugin will create shallow copies of each layer when activating the orthogonal views. These copies are of the same layer type but share the underlying data arrays with the original, to avoid duplication of the data. <code>OrthoViewManager.set_copy_layer</code> allows to change the copy layer function to a custom function: for example, instead of creating a copy of the same layer type, you can specify that the ortho views should make a copy of a specific layer subclass that has slightly different behavior, or that certain layer types should not be copied but produce an empty dummy layer in the ortho views instead.</p>
-<h2>Screen recording</h2>
-<p>The 'Screen recording' tab offers a quick way to save a stitched image of the viewer with its orthogonal views. It is also possible to slide along a given axis and record a movie that is saved as a .avi file.</p>
+<h4>Changing the ortho view layer behavior</h4>
+<p>By default, the plugin will create shallow copies of each layer when activating the orthogonal views. These copies are of the same layer type but share the underlying data arrays with the original, to avoid duplication of the data. <code>OrthoViewManager.set_copy_layer</code> allows to change the copy layer function to a custom function. For example, instead of creating a copy of the same layer type, you can specify that the ortho views should make a copy of a specific layer subclass that has its own  behavior, or that certain layer types should not be copied but produce an empty dummy layer in the ortho views instead. If <code>set_copy_layer</code> is called after the orthogonal views are shown, the new behavior will be applied to new layers from that point on.</p>
+<h4>Changing the keyboard shortcut for centering the view</h4>
+<p>The default shortcut <code>T</code> to center the views on the mouse cursor might be inconvenient if the plugin is used in combination with other plugins. You can change it to a different key (e.g. <code>C</code>) with:</p>
+<pre><code class="language-python"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">napari_orthogonal_views.ortho_view_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_center_shortcut</span>
+<span class="n">set_center_shortcut</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+</pre></div>
+</code></pre>
 <h2>Known issues and ongoing work</h2>
 <ul>
 <li>Deprecation warnings on <code>Window._qt_window</code>, <code>LayerList._get_step_size</code>, <code>LayerList._get_extent_world</code> (suppressed for now).</li>
@@ -360,7 +375,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.5.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.6.0</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -370,7 +385,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-12-03</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-18</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -417,7 +432,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">Plugin
                                                     type<!-- -->:</p>
-                                                    
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo"><li class="MetadataList_textItem__KKmMN"><a class="MetadataList_textItem__KKmMN underline" href="../index.html?pluginType=widget">Widget</a></li></ul>
                                             </div>
                                         </div>
                                         <div class="text-sm">
@@ -467,7 +482,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">napari<0.10,>=0.6.5</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">napari[qt]; extra == "testing"</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">napari<0.11,>=0.6.6</li><li class="MetadataList_textItem__KKmMN">numpy</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">opencv-python-headless</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">napari[qt]; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pyqt6<6.12; extra == "testing"</li></ul>
                                             </div>
                                         </div>
                                     </div>
