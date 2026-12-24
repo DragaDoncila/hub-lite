@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">1.1.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">1.2.0</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-11-10</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-24</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">sprout-seg~=1.1.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.6.1</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">magicgui</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">sprout-seg[ai]~=1.1.0; extra == "ai"</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">sprout-seg~=1.2.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.6.1</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">magicgui</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">sprout-seg[ai]~=1.2.0; extra == "ai"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -211,7 +211,7 @@
 
                                         <p>The napari plugin of <a href="https://github.com/EchanHe/SPROUT">SPROUT</a>: multi-part segmentation of 2D and 3D greyscale images (e.g. CT, MRI) without training data.</p>
 <ul>
-<li><strong>Seeds</strong>: thresholds and erosion split an image into parts; adaptive and sweep modes combine several settings.</li>
+<li><strong>Seeds</strong>: thresholds and erosion split an image into parts; adaptive seed and sweep adaptive seed combine several settings (<a href="https://github.com/EchanHe/SPROUT/blob/main/docs/config_sweep_adaptive_seed.md#which-adaptive-seed-should-i-use">which one?</a>).</li>
 <li><strong>Grow</strong>: seeds grow back to the full shape of each part.</li>
 <li><strong>Edit</strong>: split, merge, relabel and clean regions.</li>
 <li><strong>Prompt (AI)</strong>: seeds as prompts for nnInteractive.</li>
@@ -222,11 +222,11 @@
 pip<span class="w"> </span>install<span class="w"> </span>napari-sprout<span class="w">            </span><span class="c1"># napari already installed</span>
 </pre></div>
 </code></pre>
-<p>For the Prompt (AI) tab also run <code>pip install &quot;sprout-seg[ai]&quot;</code> (with an NVIDIA GPU, install PyTorch for your CUDA version first).</p>
+<p>For the Prompt (AI) tab also run <code>pip install &quot;sprout-seg[ai]&quot;</code> (with an NVIDIA GPU, install PyTorch for your CUDA version first), then <code>nninteractive-download-model</code> for the model weights (about 400 MB; CC BY-NC-SA 4.0, non-commercial).</p>
 <h2>Use</h2>
-<p>Start napari and open <strong>Plugins → SPROUT</strong>. Videos: <a href="https://www.youtube.com/watch?v=4DHI1gs1lzc&amp;list=PL8tsvVKJ9n6FjYYplo-IAwKBLxDh578aj">SPROUT playlist</a>. Docs and the command line (<code>sprout</code>): <a href="https://github.com/EchanHe/SPROUT">github.com/EchanHe/SPROUT</a>.</p>
+<p>Start napari and open <strong>Plugins → SPROUT</strong>. Video tutorial (6 minutes): <a href="https://www.youtube.com/watch?v=0XosDOSerM0">SPROUT in napari</a>. Docs and the command line (<code>sprout</code>): <a href="https://github.com/EchanHe/SPROUT">github.com/EchanHe/SPROUT</a>.</p>
 <h2>Cite</h2>
-<p>Y. He, M. Camaiti, L.E. Roberts, J.M. Mulqueeney, E. Ioannou, M. Didziokas, A. Goswami. <em>SPROUT: A User-friendly, Scalable Toolkit for Multi-class Segmentation of Volumetric Images.</em> <a href="https://www.biorxiv.org/content/10.1101/2024.11.22.624847v2.abstract">bioRxiv 2024</a>.</p>
+<p>Y. He, M. Camaiti, L.E. Roberts, J.M. Mulqueeney, E. Ioannou, M. Didziokas, A. Goswami. <em>SPROUT: a user-friendly and scalable toolkit for multi-class segmentation of volumetric images.</em> Nature Communications (2026). <a href="https://doi.org/10.1038/s41467-026-80285-2">doi:10.1038/s41467-026-80285-2</a></p>
 <p>MIT License.</p>
 
 
@@ -243,7 +243,7 @@ pip<span class="w"> </span>install<span class="w"> </span>napari-sprout<span cla
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">1.1.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">1.2.0</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -253,7 +253,7 @@ pip<span class="w"> </span>install<span class="w"> </span>napari-sprout<span cla
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-11-10</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-24</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -350,7 +350,7 @@ pip<span class="w"> </span>install<span class="w"> </span>napari-sprout<span cla
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">sprout-seg~=1.1.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.6.1</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">magicgui</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">sprout-seg[ai]~=1.1.0; extra == "ai"</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">sprout-seg~=1.2.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.6.1</li><li class="MetadataList_textItem__KKmMN">qtpy</li><li class="MetadataList_textItem__KKmMN">magicgui</li><li class="MetadataList_textItem__KKmMN">superqt</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li><li class="MetadataList_textItem__KKmMN">sprout-seg[ai]~=1.2.0; extra == "ai"</li></ul>
                                             </div>
                                         </div>
                                     </div>

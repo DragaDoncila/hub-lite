@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">1.2.0</li>
+                                            <li class="MetadataList_textItem__KKmMN">1.3.0</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-08-19</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-24</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.23.0</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8.0</li><li class="MetadataList_textItem__KKmMN">qtpy>=2.4.0</li><li class="MetadataList_textItem__KKmMN">torch>=2.0.0</li><li class="MetadataList_textItem__KKmMN">torchvision>=0.15.0</li><li class="MetadataList_textItem__KKmMN">scikit-image>=0.21.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.6.0</li><li class="MetadataList_textItem__KKmMN">requests>=2.31.0</li><li class="MetadataList_textItem__KKmMN">urllib3>=2.0.0</li><li class="MetadataList_textItem__KKmMN">Pillow>=10.0.0</li><li class="MetadataList_textItem__KKmMN">pyyaml>=6.0</li><li class="MetadataList_textItem__KKmMN">platformdirs>=2.0</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest<9.0,>=7.4.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov<6.0,>=4.1.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt<5.0,>=4.2.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">black<25.0,>=24.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">ruff<1.0,>=0.8.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">pre-commit; extra == "dev"</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.23.0</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8.0</li><li class="MetadataList_textItem__KKmMN">qtpy>=2.4.0</li><li class="MetadataList_textItem__KKmMN">torch>=2.0.0</li><li class="MetadataList_textItem__KKmMN">torchvision>=0.15.0</li><li class="MetadataList_textItem__KKmMN">scikit-image>=0.21.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.7.0</li><li class="MetadataList_textItem__KKmMN">requests>=2.31.0</li><li class="MetadataList_textItem__KKmMN">urllib3>=2.0.0</li><li class="MetadataList_textItem__KKmMN">Pillow>=10.0.0</li><li class="MetadataList_textItem__KKmMN">pyyaml>=6.0</li><li class="MetadataList_textItem__KKmMN">platformdirs>=2.0</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest<9.0,>=7.4.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov<6.0,>=4.1.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt<5.0,>=4.2.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">black<25.0,>=24.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">ruff<1.0,>=0.8.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">pre-commit; extra == "dev"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -228,7 +228,10 @@ and review the napari docs for plugin developers:
 https://napari.org/stable/plugins/index.html
 -->
 <h2>Installation</h2>
-<p><strong>Requirements</strong>: Python 3.10-3.13</p>
+<p><strong>Requirements</strong>: Python 3.10-3.13, napari 0.7.0+</p>
+<blockquote>
+<p><strong>Upgrading from 1.2.0 or earlier</strong>: napari 0.7.0 is now the minimum. In 0.6.x, dragging or inserting a vertex of an annotation could raise <code>IndexError: index N is out of bounds for axis 0 with size N</code> and break drawing. Update napari first if pip reports a conflict. If you use the napari bundled app, install a newer bundle.</p>
+</blockquote>
 <h3>Step 1: Install napari-SAM4IS</h3>
 <p>You can install <code>napari-SAM4IS</code> via <a href="https://pypi.org/project/pip/">pip</a>:</p>
 <pre><code class="language-bash"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>napari-SAM4IS
@@ -377,11 +380,17 @@ https://napari.org/stable/plugins/index.html
 <li>To edit it later, select it and press <strong>U</strong> (<strong>Split Rings</strong>) to get the individual rings back, edit them, then merge again.</li>
 </ol>
 <p>Any shape fully contained in another becomes a hole; a shape nested inside a hole becomes a solid island again. Holes are written to COCO as a single polygon in napari's concatenated-ring form, and the reported <code>area</code> excludes them.</p>
-<blockquote>
-<p><strong>Note</strong>: hole rendering requires napari 0.6.0 or newer.</p>
-</blockquote>
 <p><strong>Editing a merged shape</strong>: each ring is closed by repeating its first vertex, so those vertices appear twice and napari makes both copies clickable. Moving or deleting just one copy leaves a shape that still <em>looks</em> right but can no longer be split cleanly. Prefer <strong>U</strong> → edit → <strong>H</strong>, or <strong>E</strong> to redraw in SAM-Predict. If it does happen, <strong>U</strong> falls back to recovering the rings from the rendered shape, with coordinates rounded to pixels.</p>
 <p><strong>Downstream compatibility</strong>: <code>pycocotools</code> and OpenCV (<code>cv2.fillPoly</code>) both rasterize this form correctly — verified against a reference donut mask. <strong>Shapely does not</strong>: <code>shapely.geometry.Polygon()</code> reports the ring as self-intersecting, and the usual <code>buffer(0)</code> repair silently fills the hole in. If your pipeline loads COCO polygons through Shapely, convert the rings explicitly with <code>Polygon(shell, holes)</code> instead.</p>
+<h3>Hiding Individual Annotation Outlines</h3>
+<p>You can hide the outlines of selected annotations only, for example when overlapping annotations make the image hard to see.</p>
+<ol>
+<li>Select the annotations to hide in the output Shapes layer (shift+click to select several).</li>
+<li>Press <strong>Alt+H</strong> or click <strong>Hide/Show Selected (Alt+H)</strong> to hide their outlines.</li>
+<li>Select hidden annotations and press <strong>Alt+H</strong> again to show them. If the selection mixes hidden and visible annotations, all of them are hidden.</li>
+<li>Press <strong>Alt+Shift+H</strong> or click <strong>Show All (Alt+Shift+H)</strong> to show every hidden outline again. The button shows how many outlines are hidden.</li>
+</ol>
+<p>Hiding only changes the display. The shape, class and attributes of the annotation are unchanged, and hidden annotations are still saved. The hidden state itself is not saved, so all outlines are visible after reloading. Changing <strong>Accepted edge color</strong> in <strong>Display Settings</strong> also shows all outlines again.</p>
 <h3>Annotation Attributes</h3>
 <p>Each annotation can have additional attributes to support quality control workflows.</p>
 <ol>
@@ -450,7 +459,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">1.2.0</li>
+                                                    <li class="MetadataList_textItem__KKmMN">1.3.0</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -460,7 +469,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-08-19</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-24</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -557,7 +566,7 @@ the coverage at least stays the same before you submit a pull request.</p>
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.23.0</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8.0</li><li class="MetadataList_textItem__KKmMN">qtpy>=2.4.0</li><li class="MetadataList_textItem__KKmMN">torch>=2.0.0</li><li class="MetadataList_textItem__KKmMN">torchvision>=0.15.0</li><li class="MetadataList_textItem__KKmMN">scikit-image>=0.21.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.6.0</li><li class="MetadataList_textItem__KKmMN">requests>=2.31.0</li><li class="MetadataList_textItem__KKmMN">urllib3>=2.0.0</li><li class="MetadataList_textItem__KKmMN">Pillow>=10.0.0</li><li class="MetadataList_textItem__KKmMN">pyyaml>=6.0</li><li class="MetadataList_textItem__KKmMN">platformdirs>=2.0</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest<9.0,>=7.4.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov<6.0,>=4.1.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt<5.0,>=4.2.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">black<25.0,>=24.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">ruff<1.0,>=0.8.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">pre-commit; extra == "dev"</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.23.0</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8.0</li><li class="MetadataList_textItem__KKmMN">qtpy>=2.4.0</li><li class="MetadataList_textItem__KKmMN">torch>=2.0.0</li><li class="MetadataList_textItem__KKmMN">torchvision>=0.15.0</li><li class="MetadataList_textItem__KKmMN">scikit-image>=0.21.0</li><li class="MetadataList_textItem__KKmMN">napari>=0.7.0</li><li class="MetadataList_textItem__KKmMN">requests>=2.31.0</li><li class="MetadataList_textItem__KKmMN">urllib3>=2.0.0</li><li class="MetadataList_textItem__KKmMN">Pillow>=10.0.0</li><li class="MetadataList_textItem__KKmMN">pyyaml>=6.0</li><li class="MetadataList_textItem__KKmMN">platformdirs>=2.0</li><li class="MetadataList_textItem__KKmMN">tox; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest<9.0,>=7.4.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-cov<6.0,>=4.1.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">pytest-qt<5.0,>=4.2.0; extra == "testing"</li><li class="MetadataList_textItem__KKmMN">black<25.0,>=24.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">ruff<1.0,>=0.8.0; extra == "dev"</li><li class="MetadataList_textItem__KKmMN">pre-commit; extra == "dev"</li></ul>
                                             </div>
                                         </div>
                                     </div>
