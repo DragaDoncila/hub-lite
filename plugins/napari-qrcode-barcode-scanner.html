@@ -74,7 +74,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Version<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">0.1.8</li>
+                                            <li class="MetadataList_textItem__KKmMN">0.1.9</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -82,7 +82,7 @@
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Last updated<!-- -->:</p>
                                         <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal">
-                                            <li class="MetadataList_textItem__KKmMN">2026-12-25</li>
+                                            <li class="MetadataList_textItem__KKmMN">2026-12-26</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -156,7 +156,7 @@
                                 <div class="text-sm">
                                     <div class="">
                                         <p class="font-bold whitespace-nowrap">Requirements<!-- -->:</p>
-                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.24</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8</li><li class="MetadataList_textItem__KKmMN">qrcode-barcode-scanner==0.14.2</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li></ul>
+                                        <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.24</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8</li><li class="MetadataList_textItem__KKmMN">qrcode-barcode-scanner==0.15.0</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li></ul>
                                     </div>
                                 </div>
                             </div>
@@ -222,7 +222,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window-light.png">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A barcode scanner in napari: the photo of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A barcode scanner in napari: the sample picture of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form" width="100%">
   </picture>
 </p>
 <h2>Install</h2>
@@ -234,7 +234,7 @@
 <p>The plugin needs Python 3.11 or later. It uses the napari and Qt you already have; to install them with it, use <code>python -m pip install &quot;napari-qrcode-barcode-scanner[all]&quot;</code>. The scanning engine comes as a prebuilt wheel for macOS (Apple silicon and Intel), 64-bit Windows, and Linux on x86-64 and ARM64. On other systems pip builds it from source, which needs a Rust toolchain.</p>
 <h2>Scan your first image</h2>
 <ol>
-<li>Choose <strong>File</strong>, <strong>Open Sample</strong>, <strong>QR Code &amp; Barcode Scanner</strong>, <strong>A parcel with a QR code and a barcode</strong>. In version 0.1.6 and earlier, save <a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg">the same photo</a> and open it in napari.</li>
+<li>Choose <strong>File</strong>, <strong>Open Sample</strong>, <strong>QR Code &amp; Barcode Scanner</strong>, <strong>A parcel with a QR code and a barcode</strong>. In version 0.1.6 and earlier, save <a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg">the same picture</a> and open it in napari.</li>
 <li>Choose <strong>Plugins</strong>, <strong>Scan QR codes and barcodes (QR Code &amp; Barcode Scanner)</strong>.</li>
 <li>Press <strong>Run</strong>. A layer named <code>parcel codes</code> appears, and a notification gives the exact texts:</li>
 </ol>
@@ -293,7 +293,7 @@
   </a>
 </p>
 <p>The codes layer has one shape for each place where the engine measured a code. Its features are the code's <code>text</code>, its <code>format</code> as people write it and its <code>symbology</code> as the report writes it. The layer takes the scale, translation, rotation and shear of the image, so the outlines sit on the codes.</p>
-<p>The full report is in the layer's metadata, under <code>qrcode_barcode_scanner</code>: exact text and bytes, position, and a scan quality score from 0 to 100. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/report.mdx">report reference</a> describes every field. An image the engine refuses gives a warning with an <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx">error code</a> that starts with <code>QRS-</code>.</p>
+<p>The full report is in the layer's metadata, under <code>qrcode_barcode_scanner</code>: exact text and bytes, position, and a scan quality score from 0 to 100. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/report.mdx">report reference</a> describes every field. An image the engine refuses gives a warning with an <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/errors.mdx">error code</a> that starts with <code>QRS-</code>.</p>
 <h2>What it reads</h2>
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
@@ -350,7 +350,7 @@ python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </s
 </code></pre>
 <p>The tests scan the test image in the three profiles and in grey, float, 16-bit and RGBA layers, and check that the image layer is untouched. The project's checks also install the built wheel in a new environment, open a real napari window, scan the test image from its file, and try an image with no code, a broken file and layers the plugin cannot scan. The picture above comes from that window.</p>
 <h2>Licensing</h2>
-<p>The plugin's own code is MIT; see <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE">LICENSE</a>. It installs the engine <a href="https://pypi.org/project/qrcode-barcode-scanner/0.14.2/"><code>qrcode-barcode-scanner</code></a> 0.14.2 from PyPI and does not ship it. That engine is licensed <code>MIT AND Apache-2.0</code>: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it, and its reader parts derived from rxing. Its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in the engine's <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/crates/qrcode-ai-scanner/THIRD-PARTY.md">THIRD-PARTY.md</a>. Its wheel carries both texts and the GS1 notice. Versions 0.1.1 to 0.1.3 of the plugin installed MIT engines, and version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md">licensing guide</a> explains each part, and the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/CHANGELOG.md">changelog</a> says what each version of the plugin changed.</p>
+<p>The plugin's own code is MIT; see <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE">LICENSE</a>. It installs the engine <a href="https://pypi.org/project/qrcode-barcode-scanner/0.15.0/"><code>qrcode-barcode-scanner</code></a> 0.15.0 from PyPI and does not ship it. That engine is licensed <code>MIT AND Apache-2.0 AND ISC</code>: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it, and its reader parts derived from rxing. Its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in the engine's <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/crates/qrcode-ai-scanner/THIRD-PARTY.md">THIRD-PARTY.md</a>. Its wheel carries both texts and the GS1 notice. Versions 0.1.1 to 0.1.3 of the plugin installed MIT engines, and version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md">licensing guide</a> explains each part, and the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/CHANGELOG.md">changelog</a> says what each version of the plugin changed.</p>
 <p>Maintained by <strong>Thibaut Mélen &amp; Nicolas Cella</strong> for <a href="https://qrcode-ai.com/en-US">QR Code AI</a>, a product of <strong>SuperNovae Studio</strong>.</p>
 <!-- qrscan-source-license:v1 -->
 <h2>Source license</h2>
@@ -373,7 +373,7 @@ python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </s
                                                 </p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">0.1.8</li>
+                                                    <li class="MetadataList_textItem__KKmMN">0.1.9</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -383,7 +383,7 @@ python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </s
                                                     updated<!-- -->:</p>
                                                 <ul
                                                     class="MetadataList_list__3DlqI list-none text-sm leading-normal inline space-y-sds-s MetadataList_inline__jHQLo">
-                                                    <li class="MetadataList_textItem__KKmMN">2026-12-25</li>
+                                                    <li class="MetadataList_textItem__KKmMN">2026-12-26</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -480,7 +480,7 @@ python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </s
                                             <div class="inline">
                                                 <p class="font-bold whitespace-nowrap inline mr-sds-s">
                                                     Requirements<!-- -->:</p>
-                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.24</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8</li><li class="MetadataList_textItem__KKmMN">qrcode-barcode-scanner==0.14.2</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li></ul>
+                                                    <ul class="MetadataList_list__3DlqI list-none text-sm leading-normal"><li class="MetadataList_textItem__KKmMN">numpy>=1.24</li><li class="MetadataList_textItem__KKmMN">magicgui>=0.8</li><li class="MetadataList_textItem__KKmMN">qrcode-barcode-scanner==0.15.0</li><li class="MetadataList_textItem__KKmMN">napari[all]; extra == "all"</li></ul>
                                             </div>
                                         </div>
                                     </div>
