@@ -9,7 +9,7 @@
     },
     {
         "plugin_id": 2,
-        "html_filename": "ndev-measure.html"
+        "html_filename": "napari-qrcode-barcode-scanner.html"
     },
     {
         "plugin_id": 3,
@@ -21,7 +21,7 @@
     },
     {
         "plugin_id": 5,
-        "html_filename": "napari-qrcode-barcode-scanner.html"
+        "html_filename": "ndev-measure.html"
     },
     {
         "plugin_id": 6,
@@ -29,35 +29,35 @@
     },
     {
         "plugin_id": 7,
-        "html_filename": "micro-sam.html"
-    },
-    {
-        "plugin_id": 8,
         "html_filename": "biomorphx.html"
     },
     {
-        "plugin_id": 9,
-        "html_filename": "napari-czann-segment.html"
+        "plugin_id": 8,
+        "html_filename": "micro-sam.html"
     },
     {
-        "plugin_id": 10,
+        "plugin_id": 9,
         "html_filename": "muvis-align.html"
     },
     {
-        "plugin_id": 11,
-        "html_filename": "napari-sprout.html"
-    },
-    {
-        "plugin_id": 12,
+        "plugin_id": 10,
         "html_filename": "napari-sam4is.html"
     },
     {
-        "plugin_id": 13,
+        "plugin_id": 11,
         "html_filename": "napari-cilia-assistant.html"
     },
     {
+        "plugin_id": 12,
+        "html_filename": "napari-sprout.html"
+    },
+    {
+        "plugin_id": 13,
+        "html_filename": "napari-czann-segment.html"
+    },
+    {
         "plugin_id": 14,
-        "html_filename": "napari-skopkit.html"
+        "html_filename": "transiscope.html"
     },
     {
         "plugin_id": 15,
@@ -65,27 +65,27 @@
     },
     {
         "plugin_id": 16,
-        "html_filename": "cytotoxicvision.html"
+        "html_filename": "napari-skopkit.html"
     },
     {
         "plugin_id": 17,
-        "html_filename": "transiscope.html"
+        "html_filename": "cytotoxicvision.html"
     },
     {
         "plugin_id": 18,
-        "html_filename": "napari-orthogonal-views.html"
-    },
-    {
-        "plugin_id": 19,
         "html_filename": "pentachrome-plugin.html"
     },
     {
+        "plugin_id": 19,
+        "html_filename": "napari-orthogonal-views.html"
+    },
+    {
         "plugin_id": 20,
-        "html_filename": "napari-bananaseg.html"
+        "html_filename": "napari-spatialdata.html"
     },
     {
         "plugin_id": 21,
-        "html_filename": "napari-pystackreg.html"
+        "html_filename": "napari-serialcellpose.html"
     },
     {
         "plugin_id": 22,
@@ -93,11 +93,11 @@
     },
     {
         "plugin_id": 23,
-        "html_filename": "napari-serialcellpose.html"
+        "html_filename": "napari-phasors.html"
     },
     {
         "plugin_id": 24,
-        "html_filename": "napari-spatialdata.html"
+        "html_filename": "napari-segmentation-toolbox.html"
     },
     {
         "plugin_id": 25,
@@ -105,23 +105,23 @@
     },
     {
         "plugin_id": 26,
-        "html_filename": "napari-phasors.html"
-    },
-    {
-        "plugin_id": 27,
-        "html_filename": "napari-segmentation-toolbox.html"
-    },
-    {
-        "plugin_id": 28,
         "html_filename": "napari.html"
     },
     {
+        "plugin_id": 27,
+        "html_filename": "napari-bananaseg.html"
+    },
+    {
+        "plugin_id": 28,
+        "html_filename": "napari-pystackreg.html"
+    },
+    {
         "plugin_id": 29,
-        "html_filename": "hires-window-screenshot.html"
+        "html_filename": "napari-point-proofread.html"
     },
     {
         "plugin_id": 30,
-        "html_filename": "napari-tmidas.html"
+        "html_filename": "hires-window-screenshot.html"
     },
     {
         "plugin_id": 31,
@@ -129,7 +129,7 @@
     },
     {
         "plugin_id": 32,
-        "html_filename": "napari-point-proofread.html"
+        "html_filename": "napari-tmidas.html"
     },
     {
         "plugin_id": 33,
@@ -145,27 +145,27 @@
     },
     {
         "plugin_id": 36,
-        "html_filename": "omero-annotate-ai.html"
-    },
-    {
-        "plugin_id": 37,
         "html_filename": "napari-scopeone.html"
     },
     {
+        "plugin_id": 37,
+        "html_filename": "omero-annotate-ai.html"
+    },
+    {
         "plugin_id": 38,
-        "html_filename": "napari-metadata.html"
+        "html_filename": "napari-video.html"
     },
     {
         "plugin_id": 39,
-        "html_filename": "napari-dinosim.html"
-    },
-    {
-        "plugin_id": 40,
         "html_filename": "napari-apply-transforms.html"
     },
     {
+        "plugin_id": 40,
+        "html_filename": "napari-dinosim.html"
+    },
+    {
         "plugin_id": 41,
-        "html_filename": "napari-video.html"
+        "html_filename": "napari-metadata.html"
     },
     {
         "plugin_id": 42,
@@ -173,11 +173,11 @@
     },
     {
         "plugin_id": 43,
-        "html_filename": "pydoug-napari.html"
+        "html_filename": "btrack.html"
     },
     {
         "plugin_id": 44,
-        "html_filename": "btrack.html"
+        "html_filename": "pydoug-napari.html"
     },
     {
         "plugin_id": 45,
@@ -193,7 +193,7 @@
     },
     {
         "plugin_id": 48,
-        "html_filename": "napari-aft.html"
+        "html_filename": "napari-turbobox.html"
     },
     {
         "plugin_id": 49,
@@ -201,7 +201,7 @@
     },
     {
         "plugin_id": 50,
-        "html_filename": "napari-turbobox.html"
+        "html_filename": "napari-aft.html"
     },
     {
         "plugin_id": 51,
@@ -209,7 +209,7 @@
     },
     {
         "plugin_id": 52,
-        "html_filename": "napari-vipp.html"
+        "html_filename": "fishfeats.html"
     },
     {
         "plugin_id": 53,
@@ -217,7 +217,7 @@
     },
     {
         "plugin_id": 54,
-        "html_filename": "fishfeats.html"
+        "html_filename": "napari-vipp.html"
     },
     {
         "plugin_id": 55,
@@ -237,15 +237,15 @@
     },
     {
         "plugin_id": 59,
-        "html_filename": "napari-foambryo.html"
+        "html_filename": "napari-nd2-loader.html"
     },
     {
         "plugin_id": 60,
-        "html_filename": "napari-reco-plugin.html"
+        "html_filename": "napari-foambryo.html"
     },
     {
         "plugin_id": 61,
-        "html_filename": "napari-nd2-loader.html"
+        "html_filename": "napari-reco-plugin.html"
     },
     {
         "plugin_id": 62,
@@ -261,7 +261,7 @@
     },
     {
         "plugin_id": 65,
-        "html_filename": "napari-lumic-cci.html"
+        "html_filename": "zarpaint.html"
     },
     {
         "plugin_id": 66,
@@ -269,7 +269,7 @@
     },
     {
         "plugin_id": 67,
-        "html_filename": "zarpaint.html"
+        "html_filename": "napari-lumic-cci.html"
     },
     {
         "plugin_id": 68,
@@ -281,11 +281,11 @@
     },
     {
         "plugin_id": 70,
-        "html_filename": "deepblur-napari.html"
+        "html_filename": "phenolapseuav.html"
     },
     {
         "plugin_id": 71,
-        "html_filename": "phenolapseuav.html"
+        "html_filename": "deepblur-napari.html"
     },
     {
         "plugin_id": 72,
@@ -305,15 +305,15 @@
     },
     {
         "plugin_id": 76,
-        "html_filename": "napari-bbox.html"
+        "html_filename": "movement.html"
     },
     {
         "plugin_id": 77,
-        "html_filename": "napari-feature-classifier.html"
+        "html_filename": "napari-bbox.html"
     },
     {
         "plugin_id": 78,
-        "html_filename": "movement.html"
+        "html_filename": "napari-feature-classifier.html"
     },
     {
         "plugin_id": 79,
@@ -321,27 +321,27 @@
     },
     {
         "plugin_id": 80,
-        "html_filename": "napari-nikon-nd2.html"
-    },
-    {
-        "plugin_id": 81,
         "html_filename": "napari-timestamper.html"
     },
     {
-        "plugin_id": 82,
+        "plugin_id": 81,
         "html_filename": "gfap-segmenter.html"
     },
     {
-        "plugin_id": 83,
+        "plugin_id": 82,
         "html_filename": "napari-locpix.html"
     },
     {
+        "plugin_id": 83,
+        "html_filename": "napari-nikon-nd2.html"
+    },
+    {
         "plugin_id": 84,
-        "html_filename": "napari-fractal-tasks.html"
+        "html_filename": "napari-locpix2.html"
     },
     {
         "plugin_id": 85,
-        "html_filename": "napari-locpix2.html"
+        "html_filename": "napari-fractal-tasks.html"
     },
     {
         "plugin_id": 86,
@@ -357,19 +357,19 @@
     },
     {
         "plugin_id": 89,
-        "html_filename": "haemolynx.html"
-    },
-    {
-        "plugin_id": 90,
         "html_filename": "quai-workbench-napari.html"
     },
     {
+        "plugin_id": 90,
+        "html_filename": "haemolynx.html"
+    },
+    {
         "plugin_id": 91,
-        "html_filename": "napari-racc.html"
+        "html_filename": "napari-proofread-brainbow.html"
     },
     {
         "plugin_id": 92,
-        "html_filename": "napari-proofread-brainbow.html"
+        "html_filename": "napari-racc.html"
     },
     {
         "plugin_id": 93,
@@ -401,15 +401,15 @@
     },
     {
         "plugin_id": 100,
-        "html_filename": "napari-afmslicer.html"
-    },
-    {
-        "plugin_id": 101,
         "html_filename": "napari-chunked-regionprops.html"
     },
     {
-        "plugin_id": 102,
+        "plugin_id": 101,
         "html_filename": "napari-catppuccin.html"
+    },
+    {
+        "plugin_id": 102,
+        "html_filename": "napari-afmslicer.html"
     },
     {
         "plugin_id": 103,
@@ -417,7 +417,7 @@
     },
     {
         "plugin_id": 104,
-        "html_filename": "napari-etsam.html"
+        "html_filename": "napari-imaref.html"
     },
     {
         "plugin_id": 105,
@@ -425,7 +425,7 @@
     },
     {
         "plugin_id": 106,
-        "html_filename": "napari-imaref.html"
+        "html_filename": "napari-etsam.html"
     },
     {
         "plugin_id": 107,
@@ -441,11 +441,11 @@
     },
     {
         "plugin_id": 110,
-        "html_filename": "napari-openreadout.html"
+        "html_filename": "napari-he-dapi.html"
     },
     {
         "plugin_id": 111,
-        "html_filename": "napari-he-dapi.html"
+        "html_filename": "napari-openreadout.html"
     },
     {
         "plugin_id": 112,
@@ -453,43 +453,43 @@
     },
     {
         "plugin_id": 113,
-        "html_filename": "napari-copick.html"
-    },
-    {
-        "plugin_id": 114,
-        "html_filename": "morphodeep.html"
-    },
-    {
-        "plugin_id": 115,
         "html_filename": "cellfinder.html"
     },
     {
-        "plugin_id": 116,
-        "html_filename": "brainreg.html"
+        "plugin_id": 114,
+        "html_filename": "napari-copick.html"
     },
     {
-        "plugin_id": 117,
+        "plugin_id": 115,
+        "html_filename": "morphodeep.html"
+    },
+    {
+        "plugin_id": 116,
         "html_filename": "brainrender-napari.html"
     },
     {
-        "plugin_id": 118,
-        "html_filename": "brainglobe-segmentation.html"
-    },
-    {
-        "plugin_id": 119,
-        "html_filename": "brainglobe-napari-io.html"
-    },
-    {
-        "plugin_id": 120,
-        "html_filename": "brainglobe-stitch.html"
-    },
-    {
-        "plugin_id": 121,
+        "plugin_id": 117,
         "html_filename": "napari-profilometry.html"
     },
     {
-        "plugin_id": 122,
+        "plugin_id": 118,
         "html_filename": "brainglobe-registration.html"
+    },
+    {
+        "plugin_id": 119,
+        "html_filename": "brainglobe-stitch.html"
+    },
+    {
+        "plugin_id": 120,
+        "html_filename": "brainglobe-napari-io.html"
+    },
+    {
+        "plugin_id": 121,
+        "html_filename": "brainglobe-segmentation.html"
+    },
+    {
+        "plugin_id": 122,
+        "html_filename": "brainreg.html"
     },
     {
         "plugin_id": 123,
@@ -533,11 +533,11 @@
     },
     {
         "plugin_id": 133,
-        "html_filename": "careamics-napari.html"
+        "html_filename": "trackin.html"
     },
     {
         "plugin_id": 134,
-        "html_filename": "trackin.html"
+        "html_filename": "careamics-napari.html"
     },
     {
         "plugin_id": 135,
@@ -565,7 +565,7 @@
     },
     {
         "plugin_id": 141,
-        "html_filename": "napari-cell-gater.html"
+        "html_filename": "brillouin-imaging.html"
     },
     {
         "plugin_id": 142,
@@ -573,7 +573,7 @@
     },
     {
         "plugin_id": 143,
-        "html_filename": "brillouin-imaging.html"
+        "html_filename": "napari-cell-gater.html"
     },
     {
         "plugin_id": 144,
@@ -585,11 +585,11 @@
     },
     {
         "plugin_id": 146,
-        "html_filename": "openuc2-processor.html"
+        "html_filename": "napari-yolopt.html"
     },
     {
         "plugin_id": 147,
-        "html_filename": "napari-yolopt.html"
+        "html_filename": "openuc2-processor.html"
     },
     {
         "plugin_id": 148,
@@ -625,11 +625,11 @@
     },
     {
         "plugin_id": 156,
-        "html_filename": "napari-flowreg.html"
+        "html_filename": "napari-quantem.html"
     },
     {
         "plugin_id": 157,
-        "html_filename": "napari-quantem.html"
+        "html_filename": "napari-flowreg.html"
     },
     {
         "plugin_id": 158,
@@ -661,19 +661,19 @@
     },
     {
         "plugin_id": 165,
-        "html_filename": "napari-tiff.html"
-    },
-    {
-        "plugin_id": 166,
         "html_filename": "napari-gribberish.html"
     },
     {
+        "plugin_id": 166,
+        "html_filename": "napari-tiff.html"
+    },
+    {
         "plugin_id": 167,
-        "html_filename": "napari-geojson.html"
+        "html_filename": "napari-trackastra.html"
     },
     {
         "plugin_id": 168,
-        "html_filename": "napari-trackastra.html"
+        "html_filename": "napari-geojson.html"
     },
     {
         "plugin_id": 169,
@@ -681,11 +681,11 @@
     },
     {
         "plugin_id": 170,
-        "html_filename": "napari-n5.html"
+        "html_filename": "napari-pdr.html"
     },
     {
         "plugin_id": 171,
-        "html_filename": "napari-pdr.html"
+        "html_filename": "napari-n5.html"
     },
     {
         "plugin_id": 172,
@@ -705,11 +705,11 @@
     },
     {
         "plugin_id": 176,
-        "html_filename": "napari-synaptogram.html"
+        "html_filename": "napari-fungiform.html"
     },
     {
         "plugin_id": 177,
-        "html_filename": "napari-fungiform.html"
+        "html_filename": "napari-synaptogram.html"
     },
     {
         "plugin_id": 178,
@@ -729,11 +729,11 @@
     },
     {
         "plugin_id": 182,
-        "html_filename": "vessqc.html"
+        "html_filename": "napari-biopb.html"
     },
     {
         "plugin_id": 183,
-        "html_filename": "napari-biopb.html"
+        "html_filename": "vessqc.html"
     },
     {
         "plugin_id": 184,
@@ -741,11 +741,11 @@
     },
     {
         "plugin_id": 185,
-        "html_filename": "napari-input-visualizer.html"
+        "html_filename": "napari-splinebox.html"
     },
     {
         "plugin_id": 186,
-        "html_filename": "napari-splinebox.html"
+        "html_filename": "napari-input-visualizer.html"
     },
     {
         "plugin_id": 187,
@@ -761,15 +761,15 @@
     },
     {
         "plugin_id": 190,
-        "html_filename": "napari-czi.html"
+        "html_filename": "napari-spotiflow.html"
     },
     {
         "plugin_id": 191,
-        "html_filename": "napari-demo-assistant.html"
+        "html_filename": "napari-czi.html"
     },
     {
         "plugin_id": 192,
-        "html_filename": "napari-spotiflow.html"
+        "html_filename": "napari-demo-assistant.html"
     },
     {
         "plugin_id": 193,
@@ -781,7 +781,7 @@
     },
     {
         "plugin_id": 195,
-        "html_filename": "napari-tapenade-processing.html"
+        "html_filename": "napari-spatial-correlation-plotter.html"
     },
     {
         "plugin_id": 196,
@@ -789,19 +789,19 @@
     },
     {
         "plugin_id": 197,
-        "html_filename": "napari-spatial-correlation-plotter.html"
+        "html_filename": "napari-tapenade-processing.html"
     },
     {
         "plugin_id": 198,
-        "html_filename": "napari-spofi.html"
+        "html_filename": "napari-em-assistant.html"
     },
     {
         "plugin_id": 199,
-        "html_filename": "organelle-segmenter-plugin.html"
+        "html_filename": "napari-spofi.html"
     },
     {
         "plugin_id": 200,
-        "html_filename": "napari-em-assistant.html"
+        "html_filename": "organelle-segmenter-plugin.html"
     },
     {
         "plugin_id": 201,
@@ -913,11 +913,11 @@
     },
     {
         "plugin_id": 228,
-        "html_filename": "napari-mouse-tumour-annotation.html"
+        "html_filename": "napari-npifile.html"
     },
     {
         "plugin_id": 229,
-        "html_filename": "napari-npifile.html"
+        "html_filename": "napari-mouse-tumour-annotation.html"
     },
     {
         "plugin_id": 230,
@@ -937,11 +937,11 @@
     },
     {
         "plugin_id": 234,
-        "html_filename": "napari-bacteria-density.html"
+        "html_filename": "epitools.html"
     },
     {
         "plugin_id": 235,
-        "html_filename": "epitools.html"
+        "html_filename": "napari-bacteria-density.html"
     },
     {
         "plugin_id": 236,
@@ -969,11 +969,11 @@
     },
     {
         "plugin_id": 242,
-        "html_filename": "napari-save-transformed.html"
+        "html_filename": "napari-chatgpt.html"
     },
     {
         "plugin_id": 243,
-        "html_filename": "napari-chatgpt.html"
+        "html_filename": "napari-save-transformed.html"
     },
     {
         "plugin_id": 244,
@@ -1057,11 +1057,11 @@
     },
     {
         "plugin_id": 264,
-        "html_filename": "psf-analysis-cfim.html"
+        "html_filename": "napari-wsi.html"
     },
     {
         "plugin_id": 265,
-        "html_filename": "napari-wsi.html"
+        "html_filename": "psf-analysis-cfim.html"
     },
     {
         "plugin_id": 266,
@@ -1141,11 +1141,11 @@
     },
     {
         "plugin_id": 285,
-        "html_filename": "orchardseg.html"
+        "html_filename": "orseg.html"
     },
     {
         "plugin_id": 286,
-        "html_filename": "orseg.html"
+        "html_filename": "orchardseg.html"
     },
     {
         "plugin_id": 287,
@@ -1177,11 +1177,11 @@
     },
     {
         "plugin_id": 294,
-        "html_filename": "napari-noise2vst.html"
+        "html_filename": "napari-kldeconv.html"
     },
     {
         "plugin_id": 295,
-        "html_filename": "napari-kldeconv.html"
+        "html_filename": "napari-noise2vst.html"
     },
     {
         "plugin_id": 296,
@@ -1225,11 +1225,11 @@
     },
     {
         "plugin_id": 306,
-        "html_filename": "napari-3d-registration.html"
+        "html_filename": "napari-laber-manager.html"
     },
     {
         "plugin_id": 307,
-        "html_filename": "napari-laber-manager.html"
+        "html_filename": "napari-3d-registration.html"
     },
     {
         "plugin_id": 308,
@@ -1241,11 +1241,11 @@
     },
     {
         "plugin_id": 310,
-        "html_filename": "lsfm-destripe-napari.html"
+        "html_filename": "lsfm-fusion-napari.html"
     },
     {
         "plugin_id": 311,
-        "html_filename": "lsfm-fusion-napari.html"
+        "html_filename": "lsfm-destripe-napari.html"
     },
     {
         "plugin_id": 312,
@@ -1265,23 +1265,23 @@
     },
     {
         "plugin_id": 316,
-        "html_filename": "napari-vedo-bridge.html"
-    },
-    {
-        "plugin_id": 317,
-        "html_filename": "napari-stress.html"
-    },
-    {
-        "plugin_id": 318,
         "html_filename": "brendan-beads.html"
     },
     {
+        "plugin_id": 317,
+        "html_filename": "napari-vedo-bridge.html"
+    },
+    {
+        "plugin_id": 318,
+        "html_filename": "napari-stress.html"
+    },
+    {
         "plugin_id": 319,
-        "html_filename": "napari-memmap-tiff.html"
+        "html_filename": "napari-toska.html"
     },
     {
         "plugin_id": 320,
-        "html_filename": "napari-toska.html"
+        "html_filename": "napari-memmap-tiff.html"
     },
     {
         "plugin_id": 321,
@@ -1317,11 +1317,11 @@
     },
     {
         "plugin_id": 329,
-        "html_filename": "napari-annotation-project.html"
+        "html_filename": "napari-himena.html"
     },
     {
         "plugin_id": 330,
-        "html_filename": "napari-himena.html"
+        "html_filename": "napari-annotation-project.html"
     },
     {
         "plugin_id": 331,
@@ -1341,11 +1341,11 @@
     },
     {
         "plugin_id": 335,
-        "html_filename": "napari-labels.html"
+        "html_filename": "unet-lungs-segmentation.html"
     },
     {
         "plugin_id": 336,
-        "html_filename": "unet-lungs-segmentation.html"
+        "html_filename": "napari-labels.html"
     },
     {
         "plugin_id": 337,
@@ -1449,11 +1449,11 @@
     },
     {
         "plugin_id": 362,
-        "html_filename": "napari-bacseg.html"
+        "html_filename": "midi-app-controller.html"
     },
     {
         "plugin_id": 363,
-        "html_filename": "midi-app-controller.html"
+        "html_filename": "napari-ctc-io.html"
     },
     {
         "plugin_id": 364,
@@ -1461,7 +1461,7 @@
     },
     {
         "plugin_id": 365,
-        "html_filename": "napari-ctc-io.html"
+        "html_filename": "napari-bacseg.html"
     },
     {
         "plugin_id": 366,
@@ -1765,19 +1765,19 @@
     },
     {
         "plugin_id": 441,
-        "html_filename": "napari-segment.html"
-    },
-    {
-        "plugin_id": 442,
         "html_filename": "napari-nucleaizer.html"
     },
     {
+        "plugin_id": 442,
+        "html_filename": "napari-segment.html"
+    },
+    {
         "plugin_id": 443,
-        "html_filename": "napari-ism.html"
+        "html_filename": "spots-in-yeasts.html"
     },
     {
         "plugin_id": 444,
-        "html_filename": "spots-in-yeasts.html"
+        "html_filename": "napari-ism.html"
     },
     {
         "plugin_id": 445,
@@ -1925,11 +1925,11 @@
     },
     {
         "plugin_id": 481,
-        "html_filename": "napari-ndtiffs.html"
+        "html_filename": "napari-features-selector.html"
     },
     {
         "plugin_id": 482,
-        "html_filename": "napari-features-selector.html"
+        "html_filename": "napari-ndtiffs.html"
     },
     {
         "plugin_id": 483,
@@ -2033,11 +2033,11 @@
     },
     {
         "plugin_id": 508,
-        "html_filename": "napari-cryofibsem-monitor.html"
+        "html_filename": "napari-unicell.html"
     },
     {
         "plugin_id": 509,
-        "html_filename": "napari-unicell.html"
+        "html_filename": "napari-cryofibsem-monitor.html"
     },
     {
         "plugin_id": 510,
@@ -2045,15 +2045,15 @@
     },
     {
         "plugin_id": 511,
-        "html_filename": "napari-mat-file-reader.html"
+        "html_filename": "napari-denoiseg.html"
     },
     {
         "plugin_id": 512,
-        "html_filename": "napari-umap.html"
+        "html_filename": "napari-mat-file-reader.html"
     },
     {
         "plugin_id": 513,
-        "html_filename": "napari-denoiseg.html"
+        "html_filename": "napari-umap.html"
     },
     {
         "plugin_id": 514,
@@ -2189,11 +2189,11 @@
     },
     {
         "plugin_id": 547,
-        "html_filename": "napari-sairyscan.html"
+        "html_filename": "disease-classifier.html"
     },
     {
         "plugin_id": 548,
-        "html_filename": "disease-classifier.html"
+        "html_filename": "napari-sairyscan.html"
     },
     {
         "plugin_id": 549,
@@ -2213,11 +2213,11 @@
     },
     {
         "plugin_id": 553,
-        "html_filename": "napari-power-spectrum.html"
+        "html_filename": "napari-blob-detection.html"
     },
     {
         "plugin_id": 554,
-        "html_filename": "napari-blob-detection.html"
+        "html_filename": "napari-power-spectrum.html"
     },
     {
         "plugin_id": 555,
@@ -2273,11 +2273,11 @@
     },
     {
         "plugin_id": 568,
-        "html_filename": "napari-mouse-controls.html"
+        "html_filename": "napari-curtain.html"
     },
     {
         "plugin_id": 569,
-        "html_filename": "napari-curtain.html"
+        "html_filename": "napari-mouse-controls.html"
     },
     {
         "plugin_id": 570,
